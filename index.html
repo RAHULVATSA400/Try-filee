@@ -1,0 +1,340 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Login — Aspire Coaching Centre</title>
+  <link rel="icon" type="image/png" href="aspire logo.png" />
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --surface: rgba(255, 255, 255, 0.94);
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(148, 163, 184, 0.3);
+      --primary: #4f46e5;
+      --grad: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 48%, #7c3aed 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.22) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.18) 0px, transparent 50%),
+        var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      color: var(--text);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4f46e5;
+      background: #fff;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand h1 { font-size: 1.15rem; font-weight: 900; color: var(--text); }
+    .brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 46px;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 6px;
+      line-height: 1;
+      color: var(--muted);
+      border-radius: 8px;
+    }
+
+    .toggle-pass:active {
+      transform: scale(0.92);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      background: var(--grad);
+      color: #fff;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.5);
+    }
+
+    .submit-btn:active { transform: scale(0.98); }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 20px;
+    }
+    .msg.error { color: #dc2626; }
+    .msg.success { color: #16a34a; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="brand">
+      <img src="aspire logo.png" alt="Logo" />
+      <h1>ASPIRE COACHING CENTRE</h1>
+      <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabLogin" onclick="switchMode('login')">Login</button>
+      <button type="button" class="tab-btn" id="tabSignup" onclick="switchMode('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="loginMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-wrap">
+          <input type="password" id="loginPassword" placeholder="Apna password daalein" required />
+          <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)" aria-label="Show password">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Login Karein →</button>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Apna poora naam likhein" required />
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="signupMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+      </div>
+      <div class="form-group">
+        <label>Create Password</label>
+        <div class="password-wrap">
+          <input type="password" id="signupPassword" placeholder="Kam se kam 4 characters" minlength="4" required />
+          <button type="button" class="toggle-pass" onclick="togglePassword('signupPassword', this)" aria-label="Show password">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Account Banayein →</button>
+    </form>
+
+    <div id="statusMsg" class="msg"></div>
+  </div>
+
+  <script>
+    // Agar student pehle se logged-in hai toh seedha index.html khul jayega
+    try {
+      if (localStorage.getItem('aspire_logged_user')) {
+        window.location.replace('index.html');
+      }
+    } catch (err) {
+      console.log('Storage error:', err);
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function switchMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+      showMsg('', '');
+    }
+
+    function showMsg(text, type) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = text;
+      el.className = 'msg ' + (type || '');
+    }
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem('aspire_users') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const mobile = document.getElementById('signupMobile').value.replace(/\D/g, '');
+      const password = document.getElementById('signupPassword').value.trim();
+
+      if (mobile.length !== 10) {
+        return showMsg('Sahi 10 digit mobile number daalein.', 'error');
+      }
+      if (password.length < 4) {
+        return showMsg('Password kam se kam 4 characters ka rakhein.', 'error');
+      }
+
+      const users = getUsers();
+      if (users[mobile]) {
+        return showMsg('Is mobile number se account pehle se bana hai. Login karein.', 'error');
+      }
+
+      users[mobile] = {
+        name: name,
+        mobile: mobile,
+        password: password,
+        createdAt: new Date().toLocaleDateString('en-IN')
+      };
+
+      localStorage.setItem('aspire_users', JSON.stringify(users));
+      localStorage.setItem('aspire_logged_user', JSON.stringify(users[mobile]));
+      showMsg('Account ban gaya! Portal khul raha hai...', 'success');
+
+      setTimeout(() => {
+        window.location.replace('index.html');
+      }, 600);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const mobile = document.getElementById('loginMobile').value.replace(/\D/g, '');
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (mobile.length !== 10) {
+        return showMsg('Sahi 10 digit mobile number daalein.', 'error');
+      }
+
+      const users = getUsers();
+      const user = users[mobile];
+
+      if (!user) {
+        return showMsg('Is mobile number se koi account nahi mila. Pehle Sign Up karein.', 'error');
+      }
+
+      if (user.password !== password) {
+        return showMsg('Galat password hai. Eye icon se check karke dobara try karein.', 'error');
+      }
+
+      localStorage.setItem('aspire_logged_user', JSON.stringify(user));
+      showMsg('Welcome back, ' + user.name + '!', 'success');
+
+      setTimeout(() => {
+        window.location.replace('index.html');
+      }, 500);
+    }
+  </script>
+</body>
+</html>
