@@ -64,7 +64,7 @@
 
     .hidden { display: none !important; }
 
-    /* ===== LOGIN / SIGNUP & LOGOUT SCREENS ===== */
+    /* ===== LOGIN / SIGNUP / FORGOT & LOGOUT SCREENS ===== */
     #authScreen,
     #logoutScreen {
       min-height: 100vh;
@@ -178,6 +178,20 @@
       border-radius: 8px;
     }
     .toggle-pass:active { transform: scale(0.92); }
+
+    .forgot-link-wrap {
+      text-align: right;
+      margin: -4px 0 12px;
+    }
+    .forgot-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
 
     .submit-btn {
       width: 100%;
@@ -776,11 +790,7 @@
       z-index: 1;
     }
 
-    .about-content {
-      position: relative;
-      z-index: 2;
-    }
-
+    .about-content { position: relative; z-index: 2; }
     .about-logo {
       width: 64px;
       height: 64px;
@@ -791,33 +801,19 @@
       margin-bottom: 12px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
-
-    .about-content h2 {
-      font-size: 1.35rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .about-tagline {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fde047;
-      margin-bottom: 12px;
-    }
-
+    .about-content h2 { font-size: 1.35rem; font-weight: 900; margin-bottom: 4px; }
+    .about-tagline { font-size: 0.85rem; font-weight: 700; color: #fde047; margin-bottom: 12px; }
     .about-desc {
       font-size: 0.9rem;
       line-height: 1.6;
       color: rgba(248, 250, 252, 0.94);
       margin-bottom: 16px;
     }
-
     .about-info-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
-
     .about-info-box {
       background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(10px);
@@ -826,7 +822,6 @@
       padding: 11px 13px;
       font-size: 0.82rem;
     }
-
     .about-info-box strong {
       display: block;
       font-size: 0.7rem;
@@ -1212,7 +1207,7 @@
 </head>
 <body>
 
-  <!-- ================= LOGIN / SIGNUP SCREEN ================= -->
+  <!-- ================= LOGIN / SIGNUP / FORGOT SCREEN ================= -->
   <div id="authScreen">
     <div class="auth-card">
       <div class="auth-brand">
@@ -1239,6 +1234,9 @@
             <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)" aria-label="Show password">👁️</button>
           </div>
         </div>
+        <div class="forgot-link-wrap">
+          <button type="button" class="forgot-link" onclick="switchAuthMode('forgot')">Forgot Password?</button>
+        </div>
         <button type="submit" class="submit-btn">Login Karein →</button>
       </form>
 
@@ -1260,6 +1258,29 @@
           </div>
         </div>
         <button type="submit" class="submit-btn">Account Banayein →</button>
+      </form>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="forgotForm" class="hidden" onsubmit="handleForgotPassword(event)">
+        <div class="form-group">
+          <label>Registered Mobile Number</label>
+          <input type="tel" id="forgotMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Registered Full Name</label>
+          <input type="text" id="forgotName" placeholder="Jo naam Sign Up mein diya tha" required />
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <div class="password-wrap">
+            <input type="password" id="forgotNewPassword" placeholder="Naya password (min 4 chars)" minlength="4" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword('forgotNewPassword', this)" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Reset Password →</button>
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" class="forgot-link" onclick="switchAuthMode('login')">← Back to Login</button>
+        </div>
       </form>
 
       <div id="authMsg" class="auth-msg"></div>
@@ -1435,14 +1456,20 @@
 
   <script>
     // ====================================================
-    // 🔐 AUTH (LOGIN, SIGNUP & LOGOUT) LOGIC
+    // 🔐 AUTH (LOGIN, SIGNUP, FORGOT PASSWORD & LOGOUT) LOGIC
     // ====================================================
     function switchAuthMode(mode) {
       const isLogin = mode === 'login';
+      const isSignup = mode === 'signup';
+      const isForgot = mode === 'forgot';
+
       document.getElementById('tabLogin').classList.toggle('active', isLogin);
-      document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+      document.getElementById('tabSignup').classList.toggle('active', isSignup);
+
       document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', !isSignup);
+      document.getElementById('forgotForm').classList.toggle('hidden', !isForgot);
+
       showAuthMsg('', '');
     }
 
@@ -1519,6 +1546,40 @@
       showAuthMsg('Welcome back, ' + user.name + '!', 'success');
 
       setTimeout(() => { showPortal(user); }, 400);
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const mobile = document.getElementById('forgotMobile').value.replace(/\D/g, '');
+      const name = document.getElementById('forgotName').value.trim().toLowerCase();
+      const newPassword = document.getElementById('forgotNewPassword').value.trim();
+
+      if (mobile.length !== 10) return showAuthMsg('Sahi 10 digit mobile number daalein.', 'error');
+      if (newPassword.length < 4) return showAuthMsg('Naya password kam se kam 4 characters ka rakhein.', 'error');
+
+      const users = getUsers();
+      const user = users[mobile];
+
+      if (!user) {
+        return showAuthMsg('Is mobile number se koi account nahi mila.', 'error');
+      }
+
+      if ((user.name || '').trim().toLowerCase() !== name) {
+        return showAuthMsg('Naam match nahi hua! Sahi registered naam daalein.', 'error');
+      }
+
+      // Sirf password update hoga, baaki saara data safe rahega
+      user.password = newPassword;
+      users[mobile] = user;
+      localStorage.setItem('aspire_users', JSON.stringify(users));
+
+      showAuthMsg('Password reset ho gaya! Ab naye password se login karein.', 'success');
+      document.getElementById('forgotForm').reset();
+
+      setTimeout(() => {
+        switchAuthMode('login');
+        document.getElementById('loginMobile').value = mobile;
+      }, 1200);
     }
 
     function logoutUser() {
@@ -1841,7 +1902,6 @@
 
       document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
 
-      // Hide search bar on About Us page
       document.getElementById('controlsBar').style.display = tabId === 'about' ? 'none' : 'flex';
 
       const secBtn = document.getElementById('sectionActionBtn');
@@ -1917,7 +1977,6 @@
       document.getElementById('statPhotos').textContent = DATA.gallery.length;
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
 
-      // Render About Us with coaching background image
       const ab = DATA.about;
       document.getElementById('aboutContainer').innerHTML = `
         <div class="about-hero-card" style="background-image: url('${ab.bgImage}');">
