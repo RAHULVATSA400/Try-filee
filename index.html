@@ -1102,7 +1102,7 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== SINGLE FLOATING LOGO FAB + POPUP MENU ===== */
+    /* ===== SINGLE FLOATING LOGO FAB + ROUND SEMI-CIRCLE POPUP MENU ===== */
     .fab-backdrop {
       position: fixed;
       inset: 0;
@@ -1130,48 +1130,79 @@
     }
 
     .fab-popup-menu {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      opacity: 0;
-      transform: translateY(24px) scale(0.75);
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      width: 0;
+      height: 0;
       pointer-events: none;
-      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .fab-nav-wrap.open .fab-popup-menu {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
     }
 
     .fab-item {
-      border: 1px solid var(--border);
+      position: absolute;
+      left: -27px;
+      bottom: -27px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
       background: var(--surface-solid);
       color: var(--text);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
+      padding: 0;
+      font-size: 0.56rem;
       font-weight: 800;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      min-width: 155px;
       justify-content: center;
+      gap: 2px;
       cursor: pointer;
-      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.28);
-      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+      opacity: 0;
+      transform: translate(0, 0) scale(0.3);
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.32);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, background 0.2s ease;
     }
 
-    .fab-item:active { transform: scale(0.95); }
+    .fab-item span.f-ico {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .fab-item:active {
+      filter: brightness(0.95);
+    }
 
     .fab-item.active {
       background: var(--primary-grad);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.55);
+      box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.65);
+    }
+
+    .fab-nav-wrap.open .fab-item {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .fab-nav-wrap.open .fab-item:nth-child(1) {
+      transform: translate(-102px, -22px) scale(1);
+      transition-delay: 0.02s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(2) {
+      transform: translate(-62px, -84px) scale(1);
+      transition-delay: 0.06s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(3) {
+      transform: translate(0px, -108px) scale(1);
+      transition-delay: 0.10s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(4) {
+      transform: translate(62px, -84px) scale(1);
+      transition-delay: 0.14s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(5) {
+      transform: translate(102px, -22px) scale(1);
+      transition-delay: 0.18s;
     }
 
     .fab-main-btn {
@@ -1463,15 +1494,25 @@
       <div id="about" class="section"><div id="aboutContainer"></div></div>
     </main>
 
-    <!-- Single Floating Logo Button + Popup Menu -->
+    <!-- Single Floating Logo Button + Round Semi-Circle Popup Menu -->
     <div class="fab-backdrop" id="fabBackdrop" onclick="toggleFabMenu(false)"></div>
     <div class="fab-nav-wrap" id="fabNavWrap">
       <div class="fab-popup-menu">
-        <button class="fab-item active" data-tab="tests" onclick="selectFabTab('tests')">📝 Test Series</button>
-        <button class="fab-item" data-tab="pdfs" onclick="selectFabTab('pdfs')">📄 PDF Notes</button>
-        <button class="fab-item" data-tab="forms" onclick="selectFabTab('forms')">📋 Recent Forms</button>
-        <button class="fab-item" data-tab="gallery" onclick="selectFabTab('gallery')">🖼️ Photo Gallery</button>
-        <button class="fab-item" data-tab="results" onclick="selectFabTab('results')">📊 My Results</button>
+        <button class="fab-item active" data-tab="tests" onclick="selectFabTab('tests')">
+          <span class="f-ico">📝</span><span>Tests</span>
+        </button>
+        <button class="fab-item" data-tab="pdfs" onclick="selectFabTab('pdfs')">
+          <span class="f-ico">📄</span><span>PDFs</span>
+        </button>
+        <button class="fab-item" data-tab="forms" onclick="selectFabTab('forms')">
+          <span class="f-ico">📋</span><span>Forms</span>
+        </button>
+        <button class="fab-item" data-tab="gallery" onclick="selectFabTab('gallery')">
+          <span class="f-ico">🖼️</span><span>Gallery</span>
+        </button>
+        <button class="fab-item" data-tab="results" onclick="selectFabTab('results')">
+          <span class="f-ico">📊</span><span>Results</span>
+        </button>
       </div>
       <button class="fab-main-btn" onclick="toggleFabMenu()" aria-label="Open Navigation Menu">
         <img src="aspire logo.png" alt="Aspire Menu" />
@@ -1722,7 +1763,7 @@
       renderAll();
     }
 
-    // ===== FLOATING LOGO FAB POPUP MENU =====
+    // ===== FLOATING LOGO FAB ROUND POPUP MENU =====
     function toggleFabMenu(forceState) {
       const wrap = document.getElementById('fabNavWrap');
       const backdrop = document.getElementById('fabBackdrop');
