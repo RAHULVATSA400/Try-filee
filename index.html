@@ -1776,6 +1776,7 @@
     // 📁 LOCAL VIDEO ADD & PAYMENT HISTORY FUNCTIONS
     // ====================================================
     let localUploadedVideos = [];
+    let pendingPaymentPlan = null;
 
     function handleAddLocalVideo(e) {
       e.preventDefault();
@@ -1801,6 +1802,12 @@
       renderAll();
     }
 
+    function startUpiPayment(planTitle, amount) {
+      pendingPaymentPlan = planTitle;
+      const box = document.getElementById('confirmBox-' + amount);
+      if (box) box.style.display = 'block';
+    }
+
     function savePaymentHistory(planTitle, amount) {
       const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
       const historyList = JSON.parse(localStorage.getItem('aspire_payment_history') || '[]');
@@ -1814,6 +1821,7 @@
         status: 'PAID'
       });
       localStorage.setItem('aspire_payment_history', JSON.stringify(historyList));
+      pendingPaymentPlan = null;
       renderAll();
       alert('Payment history mein save ho gaya! ✅');
     }
@@ -2362,7 +2370,7 @@
         }).join('') || '<p style="color:var(--muted); grid-column: 1 / -1;">Abhi koi recorded class nahi hai.</p>'}
       `;
 
-      // Render Fee Payment Page (Only Monthly & One-Time + Payment History)
+      // Render Fee Payment Page (Only Monthly & One-Time + Confirm after UPI click + Payment History)
       const pay = DATA.payment;
       const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
       const stuName = logged.name || 'Student';
@@ -2385,6 +2393,7 @@
             const upiUrl = `upi://pay?pa=${encodeURIComponent(pay.upiId)}&pn=${encodeURIComponent(pay.ownerName)}&am=${pl.amount}&cu=INR&tn=${note}`;
             const waText = encodeURIComponent(`Namaste Sir, maine ${pl.title} ke liye ₹${pl.amount} pay kar diya hai.\nName: ${stuName}\nMobile: ${stuMob}`);
             const waUrl = `https://wa.me/${pay.whatsapp}?text=${waText}`;
+            const showConfirm = pendingPaymentPlan === pl.title ? 'block' : 'none';
             return `
               <div class="card">
                 <div>
@@ -2393,9 +2402,14 @@
                   <div class="fee-amount">₹${pl.amount}</div>
                   <p style="margin-bottom:12px;">${pl.desc}</p>
                 </div>
-                <a href="${upiUrl}" class="action-btn">Pay ₹${pl.amount} via UPI →</a>
-                <button type="button" class="mark-paid-btn" onclick="savePaymentHistory('${pl.title}', ${pl.amount})">📝 Save to Payment History</button>
-                <a href="${waUrl}" target="_blank" class="wa-btn">✅ Send Receipt on WhatsApp</a>
+                <a href="${upiUrl}" class="action-btn" onclick="startUpiPayment('${pl.title}', ${pl.amount})">Pay ₹${pl.amount} via UPI →</a>
+                <div id="confirmBox-${pl.amount}" style="display:${showConfirm}; margin-top:10px; padding:10px; border-radius:12px; background:rgba(22,163,74,0.08); border:1px dashed #16a34a;">
+                  <p style="font-size:0.76rem; font-weight:700; color:#15803d; margin-bottom:6px; text-align:center;">
+                    Payment complete ho gaya? Ab save karein:
+                  </p>
+                  <button type="button" class="mark-paid-btn" style="margin-top:0;" onclick="savePaymentHistory('${pl.title}', ${pl.amount})">✅ Save to Payment History</button>
+                  <a href="${waUrl}" target="_blank" class="wa-btn">📲 Send Receipt on WhatsApp</a>
+                </div>
               </div>`;
           }).join('')}
         </div>
