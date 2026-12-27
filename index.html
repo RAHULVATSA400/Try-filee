@@ -776,20 +776,13 @@
       box-shadow: var(--shadow);
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
-
     .about-hero-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.42) 0%,
-        rgba(15, 23, 42, 0.78) 60%,
-        rgba(15, 23, 42, 0.92) 100%
-      );
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.78) 60%, rgba(15, 23, 42, 0.92) 100%);
       z-index: 1;
     }
-
     .about-content { position: relative; z-index: 2; }
     .about-logo {
       width: 64px;
@@ -803,17 +796,8 @@
     }
     .about-content h2 { font-size: 1.35rem; font-weight: 900; margin-bottom: 4px; }
     .about-tagline { font-size: 0.85rem; font-weight: 700; color: #fde047; margin-bottom: 12px; }
-    .about-desc {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: rgba(248, 250, 252, 0.94);
-      margin-bottom: 16px;
-    }
-    .about-info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
+    .about-desc { font-size: 0.9rem; line-height: 1.6; color: rgba(248, 250, 252, 0.94); margin-bottom: 16px; }
+    .about-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .about-info-box {
       background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(10px);
@@ -831,7 +815,7 @@
       margin-bottom: 2px;
     }
 
-    /* ===== FEE PAYMENT & LIVE CLASS CARDS ===== */
+    /* ===== FEE PAYMENT, PAYMENT HISTORY, LIVE & UPLOAD VIDEO ===== */
     .fee-banner {
       background: var(--primary-grad);
       color: #fff;
@@ -859,12 +843,7 @@
       margin-top: 6px;
       cursor: pointer;
     }
-    .fee-amount {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--primary);
-      margin: 4px 0 8px;
-    }
+    .fee-amount { font-size: 1.45rem; font-weight: 900; color: var(--primary); margin: 4px 0 8px; }
     body.dark .fee-amount { color: #a5b4fc; }
     .wa-btn {
       display: flex;
@@ -881,6 +860,93 @@
       margin-top: 8px;
       box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.5);
     }
+    .mark-paid-btn {
+      width: 100%;
+      border: 1.5px solid var(--primary);
+      background: rgba(79, 70, 229, 0.08);
+      color: var(--primary);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .history-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .history-info h4 { font-size: 0.92rem; font-weight: 800; margin-bottom: 2px; }
+    .history-info span { font-size: 0.75rem; color: var(--muted); }
+    .history-right { text-align: right; }
+    .history-right strong { display: block; font-size: 1rem; color: #16a34a; }
+    .history-status {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.14);
+      color: #16a34a;
+      margin-top: 2px;
+    }
+
+    .upload-box {
+      background: var(--surface-solid);
+      border: 1.5px dashed var(--primary);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .upload-box h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .upload-grid input,
+    .upload-grid select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .file-pick-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary-grad);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .video-player {
+      width: 100%;
+      height: 185px;
+      background: #000;
+      object-fit: cover;
+      display: block;
+    }
+
     .live-status {
       display: inline-flex;
       align-items: center;
@@ -894,13 +960,7 @@
     }
     .live-status.now { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
     .live-status.upcoming { background: rgba(245, 158, 11, 0.15); color: #d97706; }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #dc2626;
-      animation: pulse 1s infinite;
-    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; animation: pulse 1s infinite; }
 
     /* ===== 2 TESTS & 2 PDFs PER ROW (SIDE BY SIDE) ===== */
     #testsContainer,
@@ -1110,24 +1170,18 @@
       border: 1.5px solid rgba(250, 204, 21, 0.35);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow:
-        0 6px 16px rgba(234, 179, 8, 0.12),
-        inset 0 0 10px rgba(250, 204, 21, 0.16);
+      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.12), inset 0 0 10px rgba(250, 204, 21, 0.16);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     body.dark .gallery-card {
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, #0f172a 100%);
       border-color: rgba(250, 204, 21, 0.28);
-      box-shadow:
-        0 6px 16px rgba(245, 158, 11, 0.10),
-        inset 0 0 12px rgba(250, 204, 21, 0.14);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.10), inset 0 0 12px rgba(250, 204, 21, 0.14);
     }
     .gallery-card:hover {
       transform: translateY(-3px);
       border-color: rgba(250, 204, 21, 0.6);
-      box-shadow:
-        0 10px 22px rgba(234, 179, 8, 0.20),
-        inset 0 0 14px rgba(250, 204, 21, 0.24);
+      box-shadow: 0 10px 22px rgba(234, 179, 8, 0.20), inset 0 0 14px rgba(250, 204, 21, 0.24);
     }
 
     .gallery-img-wrap { position: relative; overflow: hidden; height: 145px; background: #e2e8f0; }
@@ -1136,9 +1190,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      box-shadow:
-        inset 0 0 10px rgba(250, 204, 21, 0.35),
-        inset 0 0 20px rgba(245, 158, 11, 0.15);
+      box-shadow: inset 0 0 10px rgba(250, 204, 21, 0.35), inset 0 0 20px rgba(245, 158, 11, 0.15);
     }
 
     .gallery-cat-badge {
@@ -1401,10 +1453,8 @@
 
   <!-- ================= MAIN COACHING PORTAL ================= -->
   <div id="portalScreen" class="hidden">
-    <!-- Sidebar Overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-    <!-- Sidebar Menu -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-banner">
         <div class="sidebar-brand">
@@ -1496,7 +1546,6 @@
         </div>
       </div>
 
-      <!-- Successful Students -->
       <section class="toppers-section">
         <div class="toppers-header">
           <div class="toppers-title">Students who <span>made it</span></div>
@@ -1724,6 +1773,59 @@
     }
 
     // ====================================================
+    // 📁 LOCAL VIDEO ADD & PAYMENT HISTORY FUNCTIONS
+    // ====================================================
+    let localUploadedVideos = [];
+
+    function handleAddLocalVideo(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('localVideoFile');
+      const file = fileInput.files[0];
+      if (!file) return alert('Pehle file manager se ek video select karein.');
+
+      const title = document.getElementById('localVideoTitle').value.trim() || file.name;
+      const subject = document.getElementById('localVideoSubject').value;
+      const teacher = document.getElementById('localVideoTeacher').value.trim() || 'Aspire Faculty';
+
+      const videoUrl = URL.createObjectURL(file);
+      localUploadedVideos.unshift({
+        subject: subject,
+        title: title,
+        teacher: teacher,
+        duration: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+        localUrl: videoUrl
+      });
+
+      e.target.reset();
+      renderFilters();
+      renderAll();
+    }
+
+    function savePaymentHistory(planTitle, amount) {
+      const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
+      const historyList = JSON.parse(localStorage.getItem('aspire_payment_history') || '[]');
+      historyList.push({
+        userMobile: logged.mobile || '',
+        userName: logged.name || 'Student',
+        plan: planTitle,
+        amount: amount,
+        date: new Date().toLocaleDateString('en-IN'),
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+        status: 'PAID'
+      });
+      localStorage.setItem('aspire_payment_history', JSON.stringify(historyList));
+      renderAll();
+      alert('Payment history mein save ho gaya! ✅');
+    }
+
+    function clearPaymentHistory() {
+      if (confirm('Kya aap apni payment history clear karna chahte hain?')) {
+        localStorage.removeItem('aspire_payment_history');
+        renderAll();
+      }
+    }
+
+    // ====================================================
     // 👇 APNA DATA YAHAN UPDATE KAREIN
     // ====================================================
     const DATA = {
@@ -1739,15 +1841,22 @@
         contact: "Apna Number Yahan Likhein"
       },
 
-      // 💳 Fee Payment (Seedhe coaching owner ke UPI ID par payment jayega)
+      // 💳 Fee Payment (Sirf Monthly aur One-Time Payment)
       payment: {
         ownerName: "Aspire Coaching Centre",
         upiId: "apna-upi-id@ybl", // 👈 Yahan apna asli UPI ID daalein
         whatsapp: "919999999999", // 👈 91 ke saath apna 10-digit WhatsApp number daalein
         plans: [
-          { title: "Monthly Coaching Fee", desc: "Regular offline + online test series access.", amount: 500 },
-          { title: "Online Test Series Pass", desc: "Sabhi subjects ke mock tests & PDF notes.", amount: 199 },
-          { title: "Special Crash Course", desc: "Railway / SSC exam focused batch.", amount: 999 }
+          {
+            title: "Monthly Payment",
+            desc: "Har mahine regular offline + online test series & classes.",
+            amount: 500
+          },
+          {
+            title: "One-Time Payment",
+            desc: "Ek baar pay karein — full course, all tests & PDF notes.",
+            amount: 1999
+          }
         ]
       },
 
@@ -2139,7 +2248,8 @@
         return;
       }
       if (activeTab === 'recorded') {
-        const subjects = ['All', ...new Set((DATA.recordedClasses || []).map(r => r.subject || 'General'))];
+        const allVideos = [...localUploadedVideos, ...(DATA.recordedClasses || [])];
+        const subjects = ['All', ...new Set(allVideos.map(r => r.subject || 'General'))];
         box.innerHTML = subjects.map(s => `<button class="pill ${selectedSubject === s ? 'active' : ''}" onclick="setSubject('${s}')">${s}</button>`).join('');
         return;
       }
@@ -2196,44 +2306,80 @@
         </div>
       `).join('') || '<p style="color:var(--muted);">Abhi koi live class scheduled nahi hai.</p>';
 
-      // Render Recorded Classes
-      const recList = (DATA.recordedClasses || []).filter(r =>
+      // Render Recorded Classes (+ Add from File Manager)
+      const allVideos = [...localUploadedVideos, ...(DATA.recordedClasses || [])];
+      const recList = allVideos.filter(r =>
         (selectedSubject === 'All' || r.subject === selectedSubject) &&
         (r.title.toLowerCase().includes(q) || r.subject.toLowerCase().includes(q) || (r.teacher || '').toLowerCase().includes(q))
       );
-      document.getElementById('recordedContainer').innerHTML = recList.map(r => {
-        const meta = getSubjectMeta(r.subject, false);
-        return `
-        <div class="media-card">
-          <div class="media-cover ${meta.cls}">
-            <span class="cover-badge">${r.subject}</span>
-            <span class="cover-type">VIDEO</span>
-            <div class="media-icon">▶️</div>
-          </div>
-          <div class="media-body">
-            <div>
-              <h3>${r.title}</h3>
-              <p>👨‍🏫 ${r.teacher || 'Aspire Faculty'} • ⏱️ ${r.duration || ''}</p>
-            </div>
-            <a href="${r.link}" target="_blank" class="action-btn">Watch Video ↗</a>
-          </div>
-        </div>`;
-      }).join('') || '<p style="color:var(--muted);">Abhi koi recorded class nahi hai.</p>';
 
-      // Render Fee Payment Page (Direct UPI to Owner)
+      document.getElementById('recordedContainer').innerHTML = `
+        <form class="upload-box" style="grid-column: 1 / -1;" onsubmit="handleAddLocalVideo(event)">
+          <h3>📁 Add Recorded Video (File Manager)</h3>
+          <div class="upload-grid">
+            <input type="text" id="localVideoTitle" placeholder="Video Title (e.g. Maths Part 1)" required />
+            <select id="localVideoSubject">
+              <option value="Maths">Maths</option>
+              <option value="Science">Science</option>
+              <option value="Reasoning">Reasoning</option>
+              <option value="GK">GK</option>
+            </select>
+            <input type="text" id="localVideoTeacher" placeholder="Teacher Name" />
+          </div>
+          <input type="file" id="localVideoFile" accept="video/*" style="margin-bottom:10px; width:100%; font-size:0.82rem;" required />
+          <button type="submit" class="file-pick-btn">➕ Add & Play Video</button>
+        </form>
+        ${recList.map(r => {
+          const meta = getSubjectMeta(r.subject, false);
+          if (r.localUrl) {
+            return `
+            <div class="media-card">
+              <video class="video-player" controls src="${r.localUrl}"></video>
+              <div class="media-body">
+                <div>
+                  <span class="tag" style="margin-bottom:6px;">${r.subject} • LOCAL</span>
+                  <h3>${r.title}</h3>
+                  <p>👨‍🏫 ${r.teacher} • 📦 ${r.duration}</p>
+                </div>
+              </div>
+            </div>`;
+          }
+          return `
+          <div class="media-card">
+            <div class="media-cover ${meta.cls}">
+              <span class="cover-badge">${r.subject}</span>
+              <span class="cover-type">VIDEO</span>
+              <div class="media-icon">▶️</div>
+            </div>
+            <div class="media-body">
+              <div>
+                <h3>${r.title}</h3>
+                <p>👨‍🏫 ${r.teacher || 'Aspire Faculty'} • ⏱️ ${r.duration || ''}</p>
+              </div>
+              <a href="${r.link}" target="_blank" class="action-btn">Watch Video ↗</a>
+            </div>
+          </div>`;
+        }).join('') || '<p style="color:var(--muted); grid-column: 1 / -1;">Abhi koi recorded class nahi hai.</p>'}
+      `;
+
+      // Render Fee Payment Page (Only Monthly & One-Time + Payment History)
       const pay = DATA.payment;
       const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
       const stuName = logged.name || 'Student';
       const stuMob = logged.mobile || '';
+      const payHistory = JSON.parse(localStorage.getItem('aspire_payment_history') || '[]')
+        .filter(h => !h.userMobile || h.userMobile === stuMob)
+        .reverse();
+
       document.getElementById('feesContainer').innerHTML = `
         <div class="fee-banner">
           <h3>💳 Direct Fee Payment</h3>
-          <p>Payment seedhe <strong>${pay.ownerName}</strong> ke UPI account mein jayega. Niche kisi bhi plan par click karke PhonePe, GPay ya Paytm se pay karein.</p>
+          <p>Payment seedhe <strong>${pay.ownerName}</strong> ke UPI account mein jayega. Sirf <strong>Monthly</strong> ya <strong>One-Time Payment</strong> choose karein.</p>
           <div class="upi-chip" onclick="copyUpi('${pay.upiId}')">
             UPI ID: ${pay.upiId} &nbsp;📋 Copy
           </div>
         </div>
-        <div class="grid">
+        <div class="grid" style="margin-bottom:20px;">
           ${pay.plans.map(pl => {
             const note = encodeURIComponent(pl.title + ' - ' + stuName + (stuMob ? ' (' + stuMob + ')' : ''));
             const upiUrl = `upi://pay?pa=${encodeURIComponent(pay.upiId)}&pn=${encodeURIComponent(pay.ownerName)}&am=${pl.amount}&cu=INR&tn=${note}`;
@@ -2242,15 +2388,35 @@
             return `
               <div class="card">
                 <div>
-                  <span class="tag">Direct UPI</span>
+                  <span class="tag">${pl.title}</span>
                   <h3>${pl.title}</h3>
                   <div class="fee-amount">₹${pl.amount}</div>
                   <p style="margin-bottom:12px;">${pl.desc}</p>
                 </div>
                 <a href="${upiUrl}" class="action-btn">Pay ₹${pl.amount} via UPI →</a>
+                <button type="button" class="mark-paid-btn" onclick="savePaymentHistory('${pl.title}', ${pl.amount})">📝 Save to Payment History</button>
                 <a href="${waUrl}" target="_blank" class="wa-btn">✅ Send Receipt on WhatsApp</a>
               </div>`;
           }).join('')}
+        </div>
+
+        <div class="current-section-bar" style="margin-top:8px;">
+          <div class="current-section-title" style="font-size:1rem;">🧾 Payment History</div>
+          ${payHistory.length ? '<button class="mini-action-btn" onclick="clearPaymentHistory()">🗑️ Clear</button>' : ''}
+        </div>
+        <div class="grid">
+          ${payHistory.length ? payHistory.map(h => `
+            <div class="history-card">
+              <div class="history-info">
+                <h4>${h.plan}</h4>
+                <span>📅 ${h.date} • ⏰ ${h.time}</span>
+              </div>
+              <div class="history-right">
+                <strong>₹${h.amount}</strong>
+                <span class="history-status">${h.status}</span>
+              </div>
+            </div>
+          `).join('') : '<p style="color:var(--muted); font-size:0.85rem;">Abhi tak koi payment history save nahi hai.</p>'}
         </div>
       `;
 
