@@ -238,7 +238,7 @@
     }
 
     /* ===== PORTAL WRAPPER ===== */
-    #portalScreen { padding-bottom: 96px; }
+    #portalScreen { padding-bottom: 105px; }
 
     /* ===== SIDEBAR ===== */
     .sidebar-overlay {
@@ -1102,83 +1102,116 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== BOTTOM NAV (NO WHITE BOX - 5 FLOATING CIRCLES + BOUNCE & GLOW) ===== */
-    .bottom-nav {
+    /* ===== SINGLE FLOATING LOGO FAB + POPUP MENU ===== */
+    .fab-backdrop {
       position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 16px);
-      max-width: 540px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      backdrop-filter: none;
-      padding: 6px 6px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      justify-items: center;
-      gap: 4px;
-      z-index: 900;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(2px);
+      z-index: 895;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .fab-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .bnav-btn {
-      position: relative;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      color: var(--muted);
-      width: 54px;
-      height: 54px;
-      padding: 0;
-      border-radius: 50%;
-      font-size: 0.6rem;
-      font-weight: 700;
+    .fab-nav-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    .fab-popup-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(24px) scale(0.75);
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .fab-nav-wrap.open .fab-popup-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .fab-item {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 155px;
       justify-content: center;
-      gap: 2px;
       cursor: pointer;
-      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.22);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.28);
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .bnav-btn span.ico { font-size: 1.08rem; line-height: 1; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .fab-item:active { transform: scale(0.95); }
 
-    .bnav-btn.active {
+    .fab-item.active {
       background: var(--primary-grad);
-      border-color: transparent;
       color: #fff;
-      border-radius: 50%;
-      transform: translateY(-10px) scale(1.08);
-      box-shadow: 0 14px 26px -6px rgba(79, 70, 229, 0.6);
-      animation: navBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-color: transparent;
+      box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.55);
     }
 
-    .bnav-btn.active span.ico { transform: scale(1.18); animation: iconPop 0.45s ease; }
+    .fab-main-btn {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: var(--primary-grad);
+      padding: 3px;
+      cursor: pointer;
+      box-shadow: 0 14px 30px -6px rgba(79, 70, 229, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-    .bnav-btn.active::after {
+    .fab-main-btn img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .fab-nav-wrap.open .fab-main-btn {
+      transform: scale(1.08) rotate(360deg);
+    }
+
+    .fab-main-btn::after {
       content: "";
       position: absolute;
-      inset: -4px;
+      inset: -5px;
       border-radius: 50%;
       border: 2px solid rgba(99, 102, 241, 0.55);
       animation: navRingPulse 1.8s ease-out infinite;
       pointer-events: none;
     }
 
-    @keyframes navBounce {
-      0%   { transform: translateY(2px) scale(0.86); }
-      55%  { transform: translateY(-14px) scale(1.12); }
-      100% { transform: translateY(-10px) scale(1.08); }
-    }
-    @keyframes iconPop {
-      0%   { transform: scale(0.8) rotate(-10deg); }
-      50%  { transform: scale(1.3) rotate(6deg); }
-      100% { transform: scale(1.18) rotate(0deg); }
-    }
     @keyframes navRingPulse {
       0%   { transform: scale(0.95); opacity: 0.9; }
       100% { transform: scale(1.32); opacity: 0; }
@@ -1430,24 +1463,20 @@
       <div id="about" class="section"><div id="aboutContainer"></div></div>
     </main>
 
-    <!-- Floating Bottom Navigation Bar -->
-    <nav class="bottom-nav">
-      <button class="bnav-btn active" data-tab="tests" onclick="openTab('tests')">
-        <span class="ico">📝</span><span>Tests</span>
+    <!-- Single Floating Logo Button + Popup Menu -->
+    <div class="fab-backdrop" id="fabBackdrop" onclick="toggleFabMenu(false)"></div>
+    <div class="fab-nav-wrap" id="fabNavWrap">
+      <div class="fab-popup-menu">
+        <button class="fab-item active" data-tab="tests" onclick="selectFabTab('tests')">📝 Test Series</button>
+        <button class="fab-item" data-tab="pdfs" onclick="selectFabTab('pdfs')">📄 PDF Notes</button>
+        <button class="fab-item" data-tab="forms" onclick="selectFabTab('forms')">📋 Recent Forms</button>
+        <button class="fab-item" data-tab="gallery" onclick="selectFabTab('gallery')">🖼️ Photo Gallery</button>
+        <button class="fab-item" data-tab="results" onclick="selectFabTab('results')">📊 My Results</button>
+      </div>
+      <button class="fab-main-btn" onclick="toggleFabMenu()" aria-label="Open Navigation Menu">
+        <img src="aspire logo.png" alt="Aspire Menu" />
       </button>
-      <button class="bnav-btn" data-tab="pdfs" onclick="openTab('pdfs')">
-        <span class="ico">📄</span><span>PDFs</span>
-      </button>
-      <button class="bnav-btn" data-tab="forms" onclick="openTab('forms')">
-        <span class="ico">📋</span><span>Forms</span>
-      </button>
-      <button class="bnav-btn" data-tab="gallery" onclick="openTab('gallery')">
-        <span class="ico">🖼️</span><span>Gallery</span>
-      </button>
-      <button class="bnav-btn" data-tab="results" onclick="openTab('results')">
-        <span class="ico">📊</span><span>Results</span>
-      </button>
-    </nav>
+    </div>
 
     <div class="modal" id="photoModal">
       <img id="modalImg" src="" alt="Preview" />
@@ -1568,7 +1597,6 @@
         return showAuthMsg('Naam match nahi hua! Sahi registered naam daalein.', 'error');
       }
 
-      // Sirf password update hoga, baaki saara data safe rahega
       user.password = newPassword;
       users[mobile] = user;
       localStorage.setItem('aspire_users', JSON.stringify(users));
@@ -1588,6 +1616,7 @@
         document.getElementById('logoutUserName').textContent = (logged && logged.name) ? logged.name : 'Student';
 
         localStorage.removeItem('aspire_logged_user');
+        toggleFabMenu(false);
         document.getElementById('sidebar').classList.remove('open');
         document.getElementById('sidebarOverlay').classList.remove('open');
         document.getElementById('portalScreen').classList.add('hidden');
@@ -1611,7 +1640,6 @@
     const DATA = {
       tickerMessage: "📢 इस बार का मासिक महा क्विज 26/12/2026 को भुरकुंडा एस्पायर कोचिंग में 8 बजे से आयोजित होगा.",
 
-      // ℹ️ About Us section (bgImage mein apne coaching ki photo daalein)
       about: {
         name: "Aspire Coaching Centre",
         tagline: "शुरु करो तैयारी होगी जीत तुम्हारी",
@@ -1692,6 +1720,21 @@
       initTopperSlider();
       renderFilters();
       renderAll();
+    }
+
+    // ===== FLOATING LOGO FAB POPUP MENU =====
+    function toggleFabMenu(forceState) {
+      const wrap = document.getElementById('fabNavWrap');
+      const backdrop = document.getElementById('fabBackdrop');
+      if (!wrap || !backdrop) return;
+      const isOpen = typeof forceState === 'boolean' ? forceState : !wrap.classList.contains('open');
+      wrap.classList.toggle('open', isOpen);
+      backdrop.classList.toggle('open', isOpen);
+    }
+
+    function selectFabTab(tabId) {
+      toggleFabMenu(false);
+      openTab(tabId);
     }
 
     // ===== PARTY POPPER / CONFETTI BURST =====
@@ -1852,6 +1895,7 @@
 
     // ===== SIDEBAR & NAVIGATION =====
     function openSidebar() {
+      toggleFabMenu(false);
       document.getElementById('sidebar').classList.add('open');
       document.getElementById('sidebarOverlay').classList.add('open');
       history.pushState({ type: 'sidebar' }, '', '#menu');
@@ -1895,13 +1939,12 @@
       activeTab = tabId;
       selectedSubject = 'All';
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-btn, .fab-item').forEach(b => b.classList.remove('active'));
 
       document.getElementById(tabId).classList.add('active');
       document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
 
       document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
-
       document.getElementById('controlsBar').style.display = tabId === 'about' ? 'none' : 'flex';
 
       const secBtn = document.getElementById('sectionActionBtn');
@@ -1915,6 +1958,7 @@
 
       document.getElementById('sidebar').classList.remove('open');
       document.getElementById('sidebarOverlay').classList.remove('open');
+      toggleFabMenu(false);
 
       if (!fromBack) history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
 
