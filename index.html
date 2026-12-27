@@ -64,8 +64,9 @@
 
     .hidden { display: none !important; }
 
-    /* ===== LOGIN / SIGNUP SCREEN ===== */
-    #authScreen {
+    /* ===== LOGIN / SIGNUP & LOGOUT SCREENS ===== */
+    #authScreen,
+    #logoutScreen {
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -202,6 +203,25 @@
     }
     .auth-msg.error { color: #dc2626; }
     .auth-msg.success { color: #16a34a; }
+
+    .logout-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #fff;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+    }
+
+    .logout-name {
+      font-weight: 800;
+      color: var(--primary);
+    }
 
     /* ===== PORTAL WRAPPER ===== */
     #portalScreen { padding-bottom: 96px; }
@@ -726,6 +746,96 @@
       gap: 15px;
     }
 
+    /* ===== ABOUT US CARD WITH COACHING BACKGROUND IMAGE ===== */
+    .about-hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px 20px;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .about-hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.42) 0%,
+        rgba(15, 23, 42, 0.78) 60%,
+        rgba(15, 23, 42, 0.92) 100%
+      );
+      z-index: 1;
+    }
+
+    .about-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #fff;
+      background: #fff;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .about-content h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .about-tagline {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 12px;
+    }
+
+    .about-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(248, 250, 252, 0.94);
+      margin-bottom: 16px;
+    }
+
+    .about-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .about-info-box {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+    }
+
+    .about-info-box strong {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fde047;
+      margin-bottom: 2px;
+    }
+
     /* ===== 2 TESTS & 2 PDFs PER ROW (SIDE BY SIDE) ===== */
     #testsContainer,
     #pdfsContainer {
@@ -1156,6 +1266,24 @@
     </div>
   </div>
 
+  <!-- ================= LOGOUT SCREEN ================= -->
+  <div id="logoutScreen" class="hidden">
+    <div class="auth-card" style="text-align:center;">
+      <div class="auth-brand" style="margin-bottom:14px;">
+        <img src="aspire logo.png" alt="Logo" />
+      </div>
+      <div class="logout-icon">👋</div>
+      <h1 style="font-size:1.22rem; font-weight:900; margin-bottom:6px;">Successfully Logged Out</h1>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:18px; line-height:1.45;">
+        Dhanyawad <span id="logoutUserName" class="logout-name">Student</span>!<br />
+        Aap apne Aspire Portal se safely logout ho chuke hain.
+      </p>
+      <button type="button" class="submit-btn" onclick="goToLoginFromLogout()">
+        Wapas Login Karein →
+      </button>
+    </div>
+  </div>
+
   <!-- ================= MAIN COACHING PORTAL ================= -->
   <div id="portalScreen" class="hidden">
     <!-- Sidebar Overlay -->
@@ -1195,6 +1323,9 @@
         </button>
         <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
           <span class="nav-icon">📊</span> My Results
+        </button>
+        <button class="tab-btn" data-tab="about" onclick="openTab('about', this)">
+          <span class="nav-icon">ℹ️</span> About Us
         </button>
       </nav>
 
@@ -1263,7 +1394,7 @@
         <button class="mini-action-btn" id="sectionActionBtn" onclick="openSidebar()">☰ Menu</button>
       </div>
 
-      <div class="controls">
+      <div class="controls" id="controlsBar">
         <div class="search-box">
           <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF, form or photo..." oninput="renderAll()" />
         </div>
@@ -1275,6 +1406,7 @@
       <div id="forms" class="section"><div class="grid" id="formsContainer"></div></div>
       <div id="gallery" class="section"><div class="grid" id="galleryContainer"></div></div>
       <div id="results" class="section"><div class="grid" id="resultsContainer"></div></div>
+      <div id="about" class="section"><div id="aboutContainer"></div></div>
     </main>
 
     <!-- Floating Bottom Navigation Bar -->
@@ -1303,7 +1435,7 @@
 
   <script>
     // ====================================================
-    // 🔐 AUTH (LOGIN & SIGNUP) LOGIC
+    // 🔐 AUTH (LOGIN, SIGNUP & LOGOUT) LOGIC
     // ====================================================
     function switchAuthMode(mode) {
       const isLogin = mode === 'login';
@@ -1338,6 +1470,7 @@
 
     function showPortal(user) {
       document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('logoutScreen').classList.add('hidden');
       document.getElementById('portalScreen').classList.remove('hidden');
       document.getElementById('sidebarUserName').textContent = user.name || 'Student';
       document.getElementById('sidebarUserMobile').textContent = user.mobile ? '📱 ' + user.mobile : '';
@@ -1390,15 +1523,25 @@
 
     function logoutUser() {
       if (confirm('Kya aap logout karna chahte hain?')) {
+        const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || 'null');
+        document.getElementById('logoutUserName').textContent = (logged && logged.name) ? logged.name : 'Student';
+
         localStorage.removeItem('aspire_logged_user');
         document.getElementById('sidebar').classList.remove('open');
         document.getElementById('sidebarOverlay').classList.remove('open');
         document.getElementById('portalScreen').classList.add('hidden');
-        document.getElementById('authScreen').classList.remove('hidden');
-        document.getElementById('loginForm').reset();
-        document.getElementById('signupForm').reset();
-        showAuthMsg('', '');
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('logoutScreen').classList.remove('hidden');
       }
+    }
+
+    function goToLoginFromLogout() {
+      document.getElementById('logoutScreen').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('loginForm').reset();
+      document.getElementById('signupForm').reset();
+      showAuthMsg('', '');
+      switchAuthMode('login');
     }
 
     // ====================================================
@@ -1406,6 +1549,17 @@
     // ====================================================
     const DATA = {
       tickerMessage: "📢 इस बार का मासिक महा क्विज 26/12/2026 को भुरकुंडा एस्पायर कोचिंग में 8 बजे से आयोजित होगा.",
+
+      // ℹ️ About Us section (bgImage mein apne coaching ki photo daalein)
+      about: {
+        name: "Aspire Coaching Centre",
+        tagline: "शुरु करो तैयारी होगी जीत तुम्हारी",
+        bgImage: "hero.jpeg",
+        description: "Aspire Coaching Centre, Bhurkunda mein Railway (ALP, Technician, Group D), SSC (CGL, GD, MTS), JSSC aur Police exams ki focused preparation karayi jaati hai. Yahan students ko daily mock tests, quality PDF notes aur result analysis milta hai.",
+        address: "Bhurkunda, Ramgarh, Jharkhand",
+        timing: "Morning & Evening Batches",
+        contact: "Apna Number Yahan Likhein"
+      },
 
       toppers: [
         { exam: "RAILWAY ALP", name: "RAHUL VATSA", img: "rahul alp.jpg" },
@@ -1454,7 +1608,8 @@
       pdfs: "📄 PDF Notes",
       forms: "📋 Recent Forms",
       gallery: "🖼️ Photo Gallery",
-      results: "📊 My Results"
+      results: "📊 My Results",
+      about: "ℹ️ About Us"
     };
 
     function getSubjectMeta(subject, isPdf = false) {
@@ -1686,6 +1841,9 @@
 
       document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
 
+      // Hide search bar on About Us page
+      document.getElementById('controlsBar').style.display = tabId === 'about' ? 'none' : 'flex';
+
       const secBtn = document.getElementById('sectionActionBtn');
       if (tabId === 'results') {
         secBtn.textContent = '🗑️ Clear All';
@@ -1735,7 +1893,7 @@
 
     function renderFilters() {
       const box = document.getElementById('filterPills');
-      if (activeTab === 'results') { box.innerHTML = ''; return; }
+      if (activeTab === 'results' || activeTab === 'about') { box.innerHTML = ''; return; }
       if (activeTab === 'gallery') {
         const categories = ['All', ...new Set(DATA.gallery.map(g => g.category || 'General'))];
         box.innerHTML = categories.map(c => `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`).join('');
@@ -1758,6 +1916,24 @@
       document.getElementById('statPdfs').textContent = DATA.pdfs.length;
       document.getElementById('statPhotos').textContent = DATA.gallery.length;
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
+
+      // Render About Us with coaching background image
+      const ab = DATA.about;
+      document.getElementById('aboutContainer').innerHTML = `
+        <div class="about-hero-card" style="background-image: url('${ab.bgImage}');">
+          <div class="about-content">
+            <img src="aspire logo.png" alt="Logo" class="about-logo" />
+            <h2>${ab.name}</h2>
+            <div class="about-tagline">${ab.tagline}</div>
+            <p class="about-desc">${ab.description}</p>
+            <div class="about-info-grid">
+              <div class="about-info-box"><strong>📍 Address</strong>${ab.address}</div>
+              <div class="about-info-box"><strong>⏰ Timing</strong>${ab.timing}</div>
+              <div class="about-info-box"><strong>📞 Contact</strong>${ab.contact}</div>
+            </div>
+          </div>
+        </div>
+      `;
 
       const firstTestBySubject = {};
       DATA.tests.forEach((t, idx) => {
