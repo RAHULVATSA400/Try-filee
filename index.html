@@ -6,17 +6,43 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Login — Aspire Coaching Centre</title>
+  <title>Aspire Coaching Centre — Official Learning Portal</title>
   <link rel="icon" type="image/png" href="aspire logo.png" />
   <style>
     :root {
       --bg: #eef2ff;
-      --surface: rgba(255, 255, 255, 0.94);
+      --bg-mesh:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.10) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.12) 0px, transparent 50%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: rgba(148, 163, 184, 0.3);
+      --border: rgba(148, 163, 184, 0.22);
       --primary: #4f46e5;
-      --grad: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 48%, #7c3aed 100%);
+      --primary-grad: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 48%, #7c3aed 100%);
+      --accent-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      --accent: #f59e0b;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14);
+      --shadow-glow: 0 10px 24px -8px rgba(79, 70, 229, 0.45);
+    }
+
+    body.dark {
+      --bg: #070b14;
+      --bg-mesh:
+        radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+        radial-gradient(at 90% 5%, rgba(139, 92, 246, 0.16) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+      --surface: rgba(15, 23, 42, 0.82);
+      --surface-solid: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 10px 24px -8px rgba(99, 102, 241, 0.4);
     }
 
     * {
@@ -28,37 +54,47 @@
     }
 
     body {
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
       min-height: 100vh;
-      background:
-        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.22) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.18) 0px, transparent 50%),
-        var(--bg);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== LOGIN / SIGNUP SCREEN ===== */
+    #authScreen {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      color: var(--text);
     }
 
     .auth-card {
       width: 100%;
       max-width: 400px;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(148, 163, 184, 0.3);
       border-radius: 26px;
       padding: 26px 22px;
       box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+      color: #0f172a;
     }
 
-    .brand {
-      text-align: center;
-      margin-bottom: 20px;
+    body.dark .auth-card {
+      background: rgba(15, 23, 42, 0.92);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #f8fafc;
     }
 
-    .brand img {
-      width: 68px;
-      height: 68px;
+    .auth-brand { text-align: center; margin-bottom: 20px; }
+    .auth-brand img {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid #4f46e5;
@@ -66,33 +102,32 @@
       margin-bottom: 10px;
       box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
     }
+    .auth-brand h1 { font-size: 1.15rem; font-weight: 900; }
+    .auth-brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
-    .brand h1 { font-size: 1.15rem; font-weight: 900; color: var(--text); }
-    .brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-
-    .tabs {
+    .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #e2e8f0;
+      background: rgba(148, 163, 184, 0.2);
       padding: 4px;
       border-radius: 14px;
       margin-bottom: 18px;
     }
 
-    .tab-btn {
+    .auth-tab-btn {
       border: none;
       background: transparent;
       padding: 10px;
       border-radius: 11px;
       font-size: 0.88rem;
       font-weight: 800;
-      color: #475569;
+      color: var(--muted);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .tab-btn.active {
-      background: var(--grad);
+    .auth-tab-btn.active {
+      background: var(--primary-grad);
       color: #fff;
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
     }
@@ -103,15 +138,15 @@
       font-size: 0.78rem;
       font-weight: 700;
       margin-bottom: 5px;
-      color: var(--text);
     }
 
     .form-group input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: #fff;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: var(--surface-solid);
+      color: var(--text);
       font-size: 0.92rem;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -127,10 +162,7 @@
       display: flex;
       align-items: center;
     }
-
-    .password-wrap input {
-      padding-right: 46px;
-    }
+    .password-wrap input { padding-right: 46px; }
 
     .toggle-pass {
       position: absolute;
@@ -144,15 +176,12 @@
       color: var(--muted);
       border-radius: 8px;
     }
-
-    .toggle-pass:active {
-      transform: scale(0.92);
-    }
+    .toggle-pass:active { transform: scale(0.92); }
 
     .submit-btn {
       width: 100%;
       border: none;
-      background: var(--grad);
+      background: var(--primary-grad);
       color: #fff;
       padding: 13px;
       border-radius: 14px;
@@ -162,85 +191,1127 @@
       margin-top: 6px;
       box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.5);
     }
-
     .submit-btn:active { transform: scale(0.98); }
 
-    .msg {
+    .auth-msg {
       margin-top: 12px;
       font-size: 0.82rem;
       font-weight: 700;
       text-align: center;
       min-height: 20px;
     }
-    .msg.error { color: #dc2626; }
-    .msg.success { color: #16a34a; }
-    .hidden { display: none; }
+    .auth-msg.error { color: #dc2626; }
+    .auth-msg.success { color: #16a34a; }
+
+    /* ===== PORTAL WRAPPER ===== */
+    #portalScreen { padding-bottom: 96px; }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      max-width: 84vw;
+      height: 100vh;
+      background: var(--surface-solid);
+      border-right: 1px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar-banner {
+      background: var(--primary-grad);
+      color: #fff;
+      padding: 22px 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sidebar-brand { display: flex; align-items: center; gap: 12px; }
+    .sidebar-brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .sidebar-brand h2 { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.2px; }
+    .sidebar-brand span { font-size: 0.72rem; opacity: 0.88; }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user {
+      padding: 12px 16px;
+      background: rgba(79, 70, 229, 0.08);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .sidebar-user strong { display: block; font-size: 0.9rem; color: var(--text); }
+    .sidebar-user span { color: var(--muted); font-size: 0.75rem; }
+
+    .sidebar-menu {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .sidebar-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      padding: 4px 12px 2px;
+    }
+
+    .tab-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn .nav-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(79, 70, 229, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+    .tab-btn:hover { background: rgba(79, 70, 229, 0.08); }
+    .tab-btn.active { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-glow); }
+    .tab-btn.active .nav-icon { background: rgba(255, 255, 255, 0.2); }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-action {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar-action.logout {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.25);
+      background: rgba(220, 38, 38, 0.06);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: var(--primary-grad);
+      color: #fff;
+      padding: 18px 16px 76px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 16px 36px -10px rgba(37, 99, 235, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero::before { width: 180px; height: 180px; top: -60px; right: -40px; }
+    .hero::after { width: 140px; height: 140px; bottom: -50px; left: -30px; }
+
+    .nav-bar {
+      max-width: 1080px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-toggle-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      backdrop-filter: blur(6px);
+    }
+    .logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 0.72rem; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .hero-stats {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 13px 10px;
+      text-align: center;
+    }
+    .stat-pill h2 { font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
+    .stat-pill span { font-size: 0.7rem; opacity: 0.92; font-weight: 600; }
+
+    /* ===== MAIN WRAPPER ===== */
+    .wrapper {
+      max-width: 1080px;
+      margin: -48px auto 0;
+      padding: 0 14px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .daily-ticker {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 18px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .live-badge {
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.35);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    .marquee-wrap { overflow: hidden; white-space: nowrap; flex: 1; }
+    .marquee-text {
+      display: inline-block;
+      font-size: 0.87rem;
+      font-weight: 700;
+      padding-left: 100%;
+      animation: scrollLeft 19s linear infinite;
+    }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ===== TOPPERS SECTION ===== */
+    .toppers-section {
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, #fffdf2 0%, #ffffff 100%);
+      border: 1px solid rgba(217, 164, 6, 0.22);
+      border-radius: 24px;
+      padding: 18px 0 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    body.dark .toppers-section {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, #0f172a 100%);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+    .toppers-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 14px;
+    }
+    .toppers-title { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .toppers-title span { color: #b45309; }
+    body.dark .toppers-title span { color: #fbbf24; }
+    .toppers-badge {
+      background: var(--surface-solid);
+      border: 1px solid rgba(217, 164, 6, 0.35);
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    body.dark .toppers-badge { color: #fbbf24; }
+
+    .vg-carousel-wrap { position: relative; }
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .vg-carousel {
+      position: relative;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px 0;
+    }
+    .vg-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 164, 6, 0.45);
+      background: rgba(255, 255, 255, 0.92);
+      color: #b45309;
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    body.dark .vg-nav-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .vg-nav-btn:active { transform: translateY(-50%) scale(0.92); }
+    .vg-nav-btn.prev { left: 10px; }
+    .vg-nav-btn.next { right: 10px; }
+
+    .vg-card {
+      position: absolute;
+      width: 152px;
+      background: var(--surface-solid);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  opacity 0.55s ease,
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .vg-card img {
+      width: 100%;
+      height: 158px;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      background: #e2e8f0;
+    }
+    .vg-card-info { padding: 10px 8px 12px; text-align: center; background: var(--surface-solid); }
+    .vg-exam {
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: #b45309;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.dark .vg-exam { color: #fbbf24; }
+    .vg-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vg-card.active {
+      transform: translateX(0) scale(1.13);
+      z-index: 5;
+      opacity: 1;
+      border-color: #eab308;
+      box-shadow: 0 14px 30px rgba(234, 179, 8, 0.28);
+    }
+    .vg-card.prev { transform: translateX(-122%) scale(0.92); z-index: 3; opacity: 0.92; }
+    .vg-card.next { transform: translateX(122%) scale(0.92); z-index: 3; opacity: 0.92; }
+    .vg-card.prev-far { transform: translateX(-230%) scale(0.8); z-index: 1; opacity: 0.45; }
+    .vg-card.next-far { transform: translateX(230%) scale(0.8); z-index: 1; opacity: 0.45; }
+    .vg-card.hidden { transform: scale(0.7); opacity: 0; pointer-events: none; z-index: 0; }
+
+    .vg-see-all {
+      display: block;
+      width: calc(100% - 32px);
+      margin: 12px auto 0;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .current-section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .current-section-title { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.2px; }
+
+    .mini-action-btn {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls { margin: 10px 0 18px; display: flex; flex-direction: column; gap: 11px; }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+
+    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .pill.active {
+      background: var(--primary-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 15px;
+    }
+
+    /* ===== 2 TESTS & 2 PDFs PER ROW (SIDE BY SIDE) ===== */
+    #testsContainer,
+    #pdfsContainer {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    #testsContainer .media-cover,
+    #pdfsContainer .media-cover { height: 112px; }
+    #testsContainer .media-icon,
+    #pdfsContainer .media-icon { font-size: 2.5rem; }
+    #testsContainer .cover-badge,
+    #pdfsContainer .cover-badge { top: 8px; left: 8px; font-size: 0.6rem; padding: 3px 8px; }
+    #testsContainer .cover-type,
+    #pdfsContainer .cover-type { top: 8px; right: 8px; font-size: 0.56rem; padding: 3px 7px; }
+    #testsContainer .media-body,
+    #pdfsContainer .media-body { padding: 11px 11px 12px; gap: 9px; }
+    #testsContainer .media-body h3,
+    #pdfsContainer .media-body h3 { font-size: 0.84rem; line-height: 1.3; margin-bottom: 4px; }
+    #testsContainer .media-body p,
+    #pdfsContainer .media-body p { font-size: 0.71rem; line-height: 1.35; }
+    #testsContainer .action-btn,
+    #pdfsContainer .action-btn { padding: 9px 10px; font-size: 0.76rem; border-radius: 11px; }
+
+    .new-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 4;
+      background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(239, 68, 68, 0.55);
+      animation: newPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes newPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+    .media-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .media-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .media-cover {
+      height: 155px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+    }
+    .media-cover::before,
+    .media-cover::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .media-cover::before { width: 120px; height: 120px; top: -35px; right: -25px; }
+    .media-cover::after { width: 90px; height: 90px; bottom: -30px; left: -20px; }
+
+    .media-cover.science { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
+    .media-cover.reasoning { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+    .media-cover.maths { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+    .media-cover.gk { background: linear-gradient(135deg, #10b981 0%, #047857 100%); }
+    .media-cover.default { background: var(--primary-grad); }
+
+    .media-icon {
+      font-size: 3.4rem;
+      z-index: 2;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.22));
+      transition: transform 0.35s ease;
+    }
+    .media-card:hover .media-icon { transform: scale(1.12) rotate(-4deg); }
+
+    .cover-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .cover-type {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .media-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+    .media-body h3 { font-size: 1rem; font-weight: 800; line-height: 1.35; margin-bottom: 5px; color: var(--text); }
+    .media-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin: 0; }
+
+    .form-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .form-date-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #b91c1c;
+      background: rgba(239, 68, 68, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    body.dark .form-date-pill { color: #fca5a5; background: rgba(239, 68, 68, 0.2); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--primary);
+      margin-bottom: 10px;
+      width: fit-content;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    body.dark .tag { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; }
+    .card h3 { font-size: 1.03rem; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+    .card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--primary-grad);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .action-btn:active { transform: scale(0.97); }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .metric-box { background: var(--bg); border-radius: 12px; padding: 9px 10px; font-size: 0.78rem; }
+    .metric-box strong { display: block; font-size: 0.96rem; margin-top: 2px; }
+
+    /* ===== 2 PHOTOS PER ROW (SIDE BY SIDE) FOR GALLERY ===== */
+    #galleryContainer { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .gallery-card {
+      background: linear-gradient(180deg, #fffef7 0%, #ffffff 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow:
+        0 6px 16px rgba(234, 179, 8, 0.12),
+        inset 0 0 10px rgba(250, 204, 21, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    body.dark .gallery-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, #0f172a 100%);
+      border-color: rgba(250, 204, 21, 0.28);
+      box-shadow:
+        0 6px 16px rgba(245, 158, 11, 0.10),
+        inset 0 0 12px rgba(250, 204, 21, 0.14);
+    }
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(250, 204, 21, 0.6);
+      box-shadow:
+        0 10px 22px rgba(234, 179, 8, 0.20),
+        inset 0 0 14px rgba(250, 204, 21, 0.24);
+    }
+
+    .gallery-img-wrap { position: relative; overflow: hidden; height: 145px; background: #e2e8f0; }
+    .gallery-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow:
+        inset 0 0 10px rgba(250, 204, 21, 0.35),
+        inset 0 0 20px rgba(245, 158, 11, 0.15);
+    }
+
+    .gallery-cat-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      pointer-events: none;
+    }
+
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform 0.35s ease; display: block; }
+    .gallery-card:hover img { transform: scale(1.04); }
+    .gallery-caption {
+      padding: 10px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      border-top: 1px solid rgba(250, 204, 21, 0.2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== BOTTOM NAV (NO WHITE BOX - 5 FLOATING CIRCLES + BOUNCE & GLOW) ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 16px);
+      max-width: 540px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      padding: 6px 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      justify-items: center;
+      gap: 4px;
+      z-index: 900;
+    }
+
+    .bnav-btn {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      color: var(--muted);
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 0.6rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.22);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bnav-btn span.ico { font-size: 1.08rem; line-height: 1; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .bnav-btn.active {
+      background: var(--primary-grad);
+      border-color: transparent;
+      color: #fff;
+      border-radius: 50%;
+      transform: translateY(-10px) scale(1.08);
+      box-shadow: 0 14px 26px -6px rgba(79, 70, 229, 0.6);
+      animation: navBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bnav-btn.active span.ico { transform: scale(1.18); animation: iconPop 0.45s ease; }
+
+    .bnav-btn.active::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(99, 102, 241, 0.55);
+      animation: navRingPulse 1.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes navBounce {
+      0%   { transform: translateY(2px) scale(0.86); }
+      55%  { transform: translateY(-14px) scale(1.12); }
+      100% { transform: translateY(-10px) scale(1.08); }
+    }
+    @keyframes iconPop {
+      0%   { transform: scale(0.8) rotate(-10deg); }
+      50%  { transform: scale(1.3) rotate(6deg); }
+      100% { transform: scale(1.18) rotate(0deg); }
+    }
+    @keyframes navRingPulse {
+      0%   { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.9);
+      z-index: 1100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .modal img { max-width: 100%; max-height: 85vh; border-radius: 18px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
 
-  <div class="auth-card">
-    <div class="brand">
-      <img src="aspire logo.png" alt="Logo" />
-      <h1>ASPIRE COACHING CENTRE</h1>
-      <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
-    </div>
-
-    <div class="tabs">
-      <button type="button" class="tab-btn active" id="tabLogin" onclick="switchMode('login')">Login</button>
-      <button type="button" class="tab-btn" id="tabSignup" onclick="switchMode('signup')">Sign Up</button>
-    </div>
-
-    <!-- LOGIN FORM -->
-    <form id="loginForm" onsubmit="handleLogin(event)">
-      <div class="form-group">
-        <label>Mobile Number</label>
-        <input type="tel" id="loginMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+  <!-- ================= LOGIN / SIGNUP SCREEN ================= -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="aspire logo.png" alt="Logo" />
+        <h1>ASPIRE COACHING CENTRE</h1>
+        <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
       </div>
-      <div class="form-group">
-        <label>Password</label>
-        <div class="password-wrap">
-          <input type="password" id="loginPassword" placeholder="Apna password daalein" required />
-          <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)" aria-label="Show password">👁️</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabLogin" onclick="switchAuthMode('login')">Login</button>
+        <button type="button" class="auth-tab-btn" id="tabSignup" onclick="switchAuthMode('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="loginMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Apna password daalein" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Login Karein →</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Apna poora naam likhein" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="signupMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Create Password</label>
+          <div class="password-wrap">
+            <input type="password" id="signupPassword" placeholder="Kam se kam 4 characters" minlength="4" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword('signupPassword', this)" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Account Banayein →</button>
+      </form>
+
+      <div id="authMsg" class="auth-msg"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN COACHING PORTAL ================= -->
+  <div id="portalScreen" class="hidden">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-banner">
+        <div class="sidebar-brand">
+          <img src="aspire logo.png" alt="Logo" />
+          <div>
+            <h2>ASPIRE PORTAL</h2>
+            <span>Official Learning App</span>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeSidebar()" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="sidebar-user">
+        <strong id="sidebarUserName">Student</strong>
+        <span id="sidebarUserMobile"></span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="sidebar-label">Main Menu</div>
+        <button class="tab-btn active" data-tab="tests" onclick="openTab('tests', this)">
+          <span class="nav-icon">📝</span> Test Series
+        </button>
+        <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
+          <span class="nav-icon">📄</span> PDF Notes
+        </button>
+        <button class="tab-btn" data-tab="forms" onclick="openTab('forms', this)">
+          <span class="nav-icon">📋</span> Recent Forms
+        </button>
+        <button class="tab-btn" data-tab="gallery" onclick="openTab('gallery', this)">
+          <span class="nav-icon">🖼️</span> Photo Gallery
+        </button>
+        <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
+          <span class="nav-icon">📊</span> My Results
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-action" onclick="forceRefresh()">↻ Refresh Portal</button>
+        <button class="sidebar-action" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+        <button class="sidebar-action logout" onclick="logoutUser()">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <header class="hero">
+      <div class="nav-bar">
+        <div class="brand">
+          <button class="menu-toggle-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+          <img src="aspire logo.png" alt="Logo" class="logo-img" />
+          <div class="brand-text">
+            <h1>ASPIRE COACHING CENTRE</h1>
+            <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
+          </div>
         </div>
       </div>
-      <button type="submit" class="submit-btn">Login Karein →</button>
-    </form>
 
-    <!-- SIGNUP FORM -->
-    <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
-      <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" id="signupName" placeholder="Apna poora naam likhein" required />
-      </div>
-      <div class="form-group">
-        <label>Mobile Number</label>
-        <input type="tel" id="signupMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
-      </div>
-      <div class="form-group">
-        <label>Create Password</label>
-        <div class="password-wrap">
-          <input type="password" id="signupPassword" placeholder="Kam se kam 4 characters" minlength="4" required />
-          <button type="button" class="toggle-pass" onclick="togglePassword('signupPassword', this)" aria-label="Show password">👁️</button>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <h2 id="statTests">0</h2>
+          <span>Test Series</span>
+        </div>
+        <div class="stat-pill">
+          <h2 id="statPdfs">0</h2>
+          <span>PDF Notes</span>
+        </div>
+        <div class="stat-pill">
+          <h2 id="statPhotos">0</h2>
+          <span>Gallery Photos</span>
         </div>
       </div>
-      <button type="submit" class="submit-btn">Account Banayein →</button>
-    </form>
+    </header>
 
-    <div id="statusMsg" class="msg"></div>
+    <main class="wrapper">
+      <div class="daily-ticker">
+        <span class="live-badge"><span class="dot"></span> Daily Info</span>
+        <div class="marquee-wrap">
+          <div class="marquee-text" id="tickerText">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Successful Students -->
+      <section class="toppers-section">
+        <div class="toppers-header">
+          <div class="toppers-title">Students who <span>made it</span></div>
+          <span class="toppers-badge">🏆 Achievers</span>
+        </div>
+
+        <div class="vg-carousel-wrap">
+          <canvas id="confettiCanvas"></canvas>
+          <button class="vg-nav-btn prev" onclick="moveVgSlide(-1)" aria-label="Previous student">‹</button>
+          <div class="vg-carousel" id="topperSlider"></div>
+          <button class="vg-nav-btn next" onclick="moveVgSlide(1)" aria-label="Next student">›</button>
+        </div>
+
+        <button class="vg-see-all" onclick="openTab('gallery')">See all success stories ›</button>
+      </section>
+
+      <div class="current-section-bar">
+        <div class="current-section-title" id="sectionTitle">📝 Test Series</div>
+        <button class="mini-action-btn" id="sectionActionBtn" onclick="openSidebar()">☰ Menu</button>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF, form or photo..." oninput="renderAll()" />
+        </div>
+        <div class="filter-pills" id="filterPills"></div>
+      </div>
+
+      <div id="tests" class="section active"><div class="grid" id="testsContainer"></div></div>
+      <div id="pdfs" class="section"><div class="grid" id="pdfsContainer"></div></div>
+      <div id="forms" class="section"><div class="grid" id="formsContainer"></div></div>
+      <div id="gallery" class="section"><div class="grid" id="galleryContainer"></div></div>
+      <div id="results" class="section"><div class="grid" id="resultsContainer"></div></div>
+    </main>
+
+    <!-- Floating Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="bnav-btn active" data-tab="tests" onclick="openTab('tests')">
+        <span class="ico">📝</span><span>Tests</span>
+      </button>
+      <button class="bnav-btn" data-tab="pdfs" onclick="openTab('pdfs')">
+        <span class="ico">📄</span><span>PDFs</span>
+      </button>
+      <button class="bnav-btn" data-tab="forms" onclick="openTab('forms')">
+        <span class="ico">📋</span><span>Forms</span>
+      </button>
+      <button class="bnav-btn" data-tab="gallery" onclick="openTab('gallery')">
+        <span class="ico">🖼️</span><span>Gallery</span>
+      </button>
+      <button class="bnav-btn" data-tab="results" onclick="openTab('results')">
+        <span class="ico">📊</span><span>Results</span>
+      </button>
+    </nav>
+
+    <div class="modal" id="photoModal">
+      <img id="modalImg" src="" alt="Preview" />
+    </div>
   </div>
 
   <script>
-    const PORTAL_URL = 'index.html';
-
-    // Redirect loop rokne ke liye check
-    try {
-      const currentPage = window.location.pathname.split('/').pop().toLowerCase();
-      if (localStorage.getItem('aspire_logged_user') && currentPage !== PORTAL_URL) {
-        window.location.replace(PORTAL_URL + '?t=' + Date.now());
-      }
-    } catch (err) {
-      console.log('Storage error:', err);
+    // ====================================================
+    // 🔐 AUTH (LOGIN & SIGNUP) LOGIC
+    // ====================================================
+    function switchAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+      showAuthMsg('', '');
     }
 
     function togglePassword(inputId, btn) {
@@ -254,27 +1325,23 @@
       }
     }
 
-    function switchMode(mode) {
-      const isLogin = mode === 'login';
-      document.getElementById('tabLogin').classList.toggle('active', isLogin);
-      document.getElementById('tabSignup').classList.toggle('active', !isLogin);
-      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
-      showMsg('', '');
-    }
-
-    function showMsg(text, type) {
-      const el = document.getElementById('statusMsg');
+    function showAuthMsg(text, type) {
+      const el = document.getElementById('authMsg');
       el.textContent = text;
-      el.className = 'msg ' + (type || '');
+      el.className = 'auth-msg ' + (type || '');
     }
 
     function getUsers() {
-      try {
-        return JSON.parse(localStorage.getItem('aspire_users') || '{}');
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem('aspire_users') || '{}'); }
+      catch (e) { return {}; }
+    }
+
+    function showPortal(user) {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('portalScreen').classList.remove('hidden');
+      document.getElementById('sidebarUserName').textContent = user.name || 'Student';
+      document.getElementById('sidebarUserMobile').textContent = user.mobile ? '📱 ' + user.mobile : '';
+      initPortalOnce();
     }
 
     function handleSignup(e) {
@@ -283,17 +1350,11 @@
       const mobile = document.getElementById('signupMobile').value.replace(/\D/g, '');
       const password = document.getElementById('signupPassword').value.trim();
 
-      if (mobile.length !== 10) {
-        return showMsg('Sahi 10 digit mobile number daalein.', 'error');
-      }
-      if (password.length < 4) {
-        return showMsg('Password kam se kam 4 characters ka rakhein.', 'error');
-      }
+      if (mobile.length !== 10) return showAuthMsg('Sahi 10 digit mobile number daalein.', 'error');
+      if (password.length < 4) return showAuthMsg('Password kam se kam 4 characters ka rakhein.', 'error');
 
       const users = getUsers();
-      if (users[mobile]) {
-        return showMsg('Is mobile number se account pehle se bana hai. Login karein.', 'error');
-      }
+      if (users[mobile]) return showAuthMsg('Is mobile number se account pehle se bana hai. Login karein.', 'error');
 
       users[mobile] = {
         name: name,
@@ -304,11 +1365,9 @@
 
       localStorage.setItem('aspire_users', JSON.stringify(users));
       localStorage.setItem('aspire_logged_user', JSON.stringify(users[mobile]));
-      showMsg('Account ban gaya! Portal khul raha hai...', 'success');
+      showAuthMsg('Account ban gaya! Portal khul raha hai...', 'success');
 
-      setTimeout(() => {
-        window.location.replace(PORTAL_URL + '?t=' + Date.now());
-      }, 600);
+      setTimeout(() => { showPortal(users[mobile]); }, 500);
     }
 
     function handleLogin(e) {
@@ -316,27 +1375,511 @@
       const mobile = document.getElementById('loginMobile').value.replace(/\D/g, '');
       const password = document.getElementById('loginPassword').value.trim();
 
-      if (mobile.length !== 10) {
-        return showMsg('Sahi 10 digit mobile number daalein.', 'error');
-      }
+      if (mobile.length !== 10) return showAuthMsg('Sahi 10 digit mobile number daalein.', 'error');
 
       const users = getUsers();
       const user = users[mobile];
-
-      if (!user) {
-        return showMsg('Is mobile number se koi account nahi mila. Pehle Sign Up karein.', 'error');
-      }
-
-      if (user.password !== password) {
-        return showMsg('Galat password hai. Eye icon se check karke dobara try karein.', 'error');
-      }
+      if (!user) return showAuthMsg('Is mobile number se koi account nahi mila. Pehle Sign Up karein.', 'error');
+      if (user.password !== password) return showAuthMsg('Galat password hai. Eye icon se check karke dobara try karein.', 'error');
 
       localStorage.setItem('aspire_logged_user', JSON.stringify(user));
-      showMsg('Welcome back, ' + user.name + '!', 'success');
+      showAuthMsg('Welcome back, ' + user.name + '!', 'success');
 
-      setTimeout(() => {
-        window.location.replace(PORTAL_URL + '?t=' + Date.now());
-      }, 500);
+      setTimeout(() => { showPortal(user); }, 400);
+    }
+
+    function logoutUser() {
+      if (confirm('Kya aap logout karna chahte hain?')) {
+        localStorage.removeItem('aspire_logged_user');
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').classList.remove('open');
+        document.getElementById('portalScreen').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('loginForm').reset();
+        document.getElementById('signupForm').reset();
+        showAuthMsg('', '');
+      }
+    }
+
+    // ====================================================
+    // 👇 APNA DATA YAHAN UPDATE KAREIN
+    // ====================================================
+    const DATA = {
+      tickerMessage: "📢 इस बार का मासिक महा क्विज 26/12/2026 को भुरकुंडा एस्पायर कोचिंग में 8 बजे से आयोजित होगा.",
+
+      toppers: [
+        { exam: "RAILWAY ALP", name: "RAHUL VATSA", img: "rahul alp.jpg" },
+        { exam: "SSC CGL 2024", name: "Priya Kumari", img: "https://picsum.photos/seed/aspire2/500/600" },
+        { exam: "RRB GROUP D", name: "Amit Kumar", img: "https://picsum.photos/seed/aspire3/500/600" },
+        { exam: "QUIZ WINNER", name: "Anjali Singh", img: "https://picsum.photos/seed/aspire4/500/600" },
+        { exam: "SSC GD", name: "Vikash Mahato", img: "https://picsum.photos/seed/aspire5/500/600" },
+        { exam: "JSSC QUALIFIED", name: "Neha Verma", img: "https://picsum.photos/seed/aspire6/500/600" },
+        { exam: "RRB TECHNICIAN", name: "Saurabh Yadav", img: "https://picsum.photos/seed/aspire7/500/600" },
+        { exam: "BIHAR POLICE", name: "Pooja Sharma", img: "https://picsum.photos/seed/aspire8/500/600" },
+        { exam: "SCIENCE TOPPER", name: "Deepak Kumar", img: "https://picsum.photos/seed/aspire9/500/600" },
+        { exam: "SSC MTS", name: "Rani Kumari", img: "https://picsum.photos/seed/aspire10/500/600" }
+      ],
+
+      tests: [
+        { subject: "Science", title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 1)", desc: "45 Questions • 40 Mins • 1/3 Negative Marking", link: "BSED S1.HTML", isNew: true },
+        { subject: "Science", title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 2)", desc: "45 Questions • 40 Mins • 1/3 Negative Marking", link: "BSED S2.HTML", isNew: true },
+        { subject: "Reasoning", title: "Daily Reasoning Test (20 Dec 2026)", desc: "25 Questions • 20 Mins • 1/3 Negative Marking", link: "REASONING1.html", isNew: true },
+        { subject: "Maths", title: "Ratio & Proportion Part 1", desc: "49 Questions • 40 Mins • Speed Booster", link: "ratio & propotion part 1.html", isNew: true },
+        { subject: "GK", title: "Modern Indian History Quiz", desc: "35 Questions • 30 Mins • Aspire Special Series", link: "history-test-1.html", isNew: true }
+      ],
+
+      pdfs: [
+        { subject: "Maths", title: "BODMAS & Simplification Formula Sheet", desc: "Important short tricks and solved examples (PDF).", link: "pdfs/maths-bodmas.pdf", isNew: true },
+        { subject: "Science", title: "Biology Top 100 One-Liner Notes", desc: "Fast revision notes for competitive exams.", link: "pdfs/biology-notes.pdf", isNew: true },
+        { subject: "Reasoning", title: "Calendar & Blood Relation Tricks", desc: "Step-by-step practice sheet PDF.", link: "pdfs/reasoning-tricks.pdf", isNew: true }
+      ],
+
+      forms: [
+        { category: "Railway", title: "RRB ALP & Technician Online Form", desc: "Official notification aur apply link check karein.", lastDate: "Update Soon", link: "https://www.indianrailways.gov.in/", isNew: true },
+        { category: "SSC", title: "SSC GD Constable / CGL Recruitment", desc: "Staff Selection Commission official portal.", lastDate: "Update Soon", link: "https://ssc.gov.in/", isNew: true },
+        { category: "JSSC", title: "Jharkhand SSC Latest Vacancy Form", desc: "JSSC ke naye exams aur notice yahan dekhein.", lastDate: "Update Soon", link: "https://jssc.nic.in/", isNew: false }
+      ],
+
+      gallery: [
+        { category: "Coaching", title: "Aspire Coaching Centre", img: "aspire logo.png" },
+        { category: "Coaching", title: "Aspire Coaching Centre", img: "hero.jpeg" },
+        { category: "Railway", title: "ASSISTENT LOCO PILOT", img: "rahul alp.jpg" },
+        { category: "SSC", title: "SSC CGL Selected Student", img: "https://picsum.photos/seed/aspire2/500/600" },
+        { category: "Police", title: "Bihar Police Qualified", img: "https://picsum.photos/seed/aspire8/500/600" }
+      ]
+    };
+
+    const TAB_TITLES = {
+      tests: "📝 Test Series",
+      pdfs: "📄 PDF Notes",
+      forms: "📋 Recent Forms",
+      gallery: "🖼️ Photo Gallery",
+      results: "📊 My Results"
+    };
+
+    function getSubjectMeta(subject, isPdf = false) {
+      const s = (subject || '').toLowerCase();
+      if (s.includes('science')) return { cls: 'science', icon: isPdf ? '🧬' : '🔬' };
+      if (s.includes('reason')) return { cls: 'reasoning', icon: isPdf ? '📘' : '🧠' };
+      if (s.includes('math')) return { cls: 'maths', icon: isPdf ? '📐' : '➗' };
+      if (s.includes('gk') || s.includes('history')) return { cls: 'gk', icon: isPdf ? '📚' : '🌍' };
+      return { cls: 'default', icon: isPdf ? '📄' : '📝' };
+    }
+
+    let activeTab = 'tests';
+    let selectedSubject = 'All';
+    let portalInitialized = false;
+
+    function initPortalOnce() {
+      if (portalInitialized) return;
+      portalInitialized = true;
+      initTopperSlider();
+      renderFilters();
+      renderAll();
+    }
+
+    // ===== PARTY POPPER / CONFETTI BURST =====
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function burstPartyPopper() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (!rect.width) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2 + 10;
+      const colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#facc15', '#ffffff'];
+
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.random() * Math.PI * 1.4) - Math.PI * 1.2;
+        const speed = 3.5 + Math.random() * 6.5;
+        confettiParticles.push({
+          x: cx + (Math.random() * 30 - 15),
+          y: cy + (Math.random() * 20 - 10),
+          vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1) * 0.9,
+          vy: -Math.abs(Math.sin(angle) * speed) - (2 + Math.random() * 2.5),
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 14,
+          life: 1,
+          shape: Math.random() > 0.35 ? 'rect' : 'circle'
+        });
+      }
+
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.19;
+        p.vx *= 0.985;
+        p.rotation += p.rotSpeed;
+        p.life -= 0.015;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < canvas.height + 20);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // ===== TOPPERS AUTO SLIDER =====
+    let currentSlide = 0;
+    let slideTimer = null;
+    let shuffledToppers = [];
+
+    function initTopperSlider() {
+      const sliderBox = document.getElementById('topperSlider');
+      if (!DATA.toppers || !DATA.toppers.length) {
+        sliderBox.parentElement.parentElement.style.display = 'none';
+        return;
+      }
+
+      shuffledToppers = [...DATA.toppers].sort(() => Math.random() - 0.5);
+
+      sliderBox.innerHTML = shuffledToppers.map((s, i) => `
+        <div class="vg-card" data-idx="${i}" onclick="onVgCardClick(${i})">
+          <img src="${s.img}" alt="${s.name}" />
+          <div class="vg-card-info">
+            <div class="vg-exam">${s.exam}</div>
+            <div class="vg-name">${s.name}</div>
+          </div>
+        </div>
+      `).join('');
+
+      updateVgCards();
+      startAutoSlide();
+
+      sliderBox.addEventListener('mouseenter', stopAutoSlide);
+      sliderBox.addEventListener('mouseleave', startAutoSlide);
+      sliderBox.addEventListener('touchstart', stopAutoSlide, { passive: true });
+      sliderBox.addEventListener('touchend', startAutoSlide, { passive: true });
+    }
+
+    function onVgCardClick(index) {
+      if (index === currentSlide) {
+        viewPhoto(shuffledToppers[index].img);
+      } else {
+        currentSlide = index;
+        updateVgCards();
+        restartAutoSlide();
+      }
+    }
+
+    function moveVgSlide(step) {
+      if (!shuffledToppers.length) return;
+      currentSlide = (currentSlide + step + shuffledToppers.length) % shuffledToppers.length;
+      updateVgCards();
+      restartAutoSlide();
+    }
+
+    function updateVgCards() {
+      const total = shuffledToppers.length;
+      document.querySelectorAll('.vg-card').forEach((card, i) => {
+        card.className = 'vg-card';
+        const diff = (i - currentSlide + total) % total;
+
+        if (diff === 0) card.classList.add('active');
+        else if (diff === 1) card.classList.add('next');
+        else if (diff === total - 1) card.classList.add('prev');
+        else if (diff === 2) card.classList.add('next-far');
+        else if (diff === total - 2) card.classList.add('prev-far');
+        else card.classList.add('hidden');
+      });
+      burstPartyPopper();
+    }
+
+    function startAutoSlide() {
+      if (shuffledToppers.length <= 1) return;
+      stopAutoSlide();
+      slideTimer = setInterval(() => {
+        currentSlide = (currentSlide + 1) % shuffledToppers.length;
+        updateVgCards();
+      }, 3000);
+    }
+
+    function stopAutoSlide() {
+      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+    }
+
+    function restartAutoSlide() { stopAutoSlide(); startAutoSlide(); }
+
+    // ===== SIDEBAR & NAVIGATION =====
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebarOverlay').classList.add('open');
+      history.pushState({ type: 'sidebar' }, '', '#menu');
+    }
+
+    function closeSidebar(fromBack = false) {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('open')) return;
+      sidebar.classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+      if (!fromBack && history.state && history.state.type === 'sidebar') {
+        history.back();
+      }
+    }
+
+    function forceRefresh() {
+      window.location.replace(window.location.pathname + '?t=' + Date.now());
+    }
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('sidebarThemeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    function toggleTheme() {
+      const isDark = !document.body.classList.contains('dark');
+      localStorage.setItem('aspire_dark_mode', isDark ? '1' : '0');
+      applyTheme(isDark);
+    }
+
+    if (localStorage.getItem('aspire_dark_mode') === '1') applyTheme(true);
+
+    function clearResults() {
+      if (confirm('Kya aap saare saved test results delete karna chahte hain?')) {
+        localStorage.removeItem('aspire_results');
+        renderAll();
+      }
+    }
+
+    function openTab(tabId, btn, fromBack = false) {
+      activeTab = tabId;
+      selectedSubject = 'All';
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
+
+      document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
+
+      const secBtn = document.getElementById('sectionActionBtn');
+      if (tabId === 'results') {
+        secBtn.textContent = '🗑️ Clear All';
+        secBtn.onclick = clearResults;
+      } else {
+        secBtn.textContent = '☰ Menu';
+        secBtn.onclick = openSidebar;
+      }
+
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+
+      if (!fromBack) history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
+
+      renderFilters();
+      renderAll();
+    }
+
+    function setSubject(subj) {
+      selectedSubject = subj;
+      renderFilters();
+      renderAll();
+    }
+
+    function viewPhoto(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('photoModal').style.display = 'flex';
+      history.pushState({ type: 'modal' }, '', '#photo');
+    }
+
+    document.getElementById('photoModal').addEventListener('click', function () {
+      if (this.style.display === 'flex') {
+        this.style.display = 'none';
+        if (history.state && history.state.type === 'modal') history.back();
+      }
+    });
+
+    window.addEventListener('popstate', function () {
+      const modal = document.getElementById('photoModal');
+      if (modal.style.display === 'flex') { modal.style.display = 'none'; return; }
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar.classList.contains('open')) { closeSidebar(true); return; }
+      if (activeTab !== 'tests') openTab('tests', null, true);
+    });
+
+    history.replaceState({ type: 'tab', tabId: 'tests' }, '', '#tests');
+
+    function renderFilters() {
+      const box = document.getElementById('filterPills');
+      if (activeTab === 'results') { box.innerHTML = ''; return; }
+      if (activeTab === 'gallery') {
+        const categories = ['All', ...new Set(DATA.gallery.map(g => g.category || 'General'))];
+        box.innerHTML = categories.map(c => `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`).join('');
+        return;
+      }
+      if (activeTab === 'forms') {
+        const categories = ['All', ...new Set((DATA.forms || []).map(f => f.category || 'General'))];
+        box.innerHTML = categories.map(c => `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`).join('');
+        return;
+      }
+      const list = activeTab === 'tests' ? DATA.tests : DATA.pdfs;
+      const subjects = ['All', ...new Set(list.map(i => i.subject))];
+      box.innerHTML = subjects.map(s => `<button class="pill ${selectedSubject === s ? 'active' : ''}" onclick="setSubject('${s}')">${s}</button>`).join('');
+    }
+
+    function renderAll() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+
+      document.getElementById('statTests').textContent = DATA.tests.length;
+      document.getElementById('statPdfs').textContent = DATA.pdfs.length;
+      document.getElementById('statPhotos').textContent = DATA.gallery.length;
+      document.getElementById('tickerText').textContent = DATA.tickerMessage;
+
+      const firstTestBySubject = {};
+      DATA.tests.forEach((t, idx) => {
+        if (firstTestBySubject[t.subject] === undefined) firstTestBySubject[t.subject] = idx;
+      });
+
+      const tests = DATA.tests
+        .filter(t => (selectedSubject === 'All' || t.subject === selectedSubject) && (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q)))
+        .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
+
+      document.getElementById('testsContainer').innerHTML = tests.map(t => {
+        const meta = getSubjectMeta(t.subject, false);
+        const origIdx = DATA.tests.indexOf(t);
+        const showNew = t.isNew === true || firstTestBySubject[t.subject] === origIdx;
+        return `
+        <div class="media-card">
+          <div class="media-cover ${meta.cls}">
+            <span class="cover-badge">${t.subject}</span>
+            <span class="cover-type">TEST</span>
+            ${showNew ? '<span class="new-badge">NEW</span>' : ''}
+            <div class="media-icon">${meta.icon}</div>
+          </div>
+          <div class="media-body">
+            <div><h3>${t.title}</h3><p>${t.desc}</p></div>
+            <a href="${t.link}?t=${Date.now()}" class="action-btn">Start Test →</a>
+          </div>
+        </div>`;
+      }).join('') || '<p style="color:var(--muted);">Koi test nahi mila.</p>';
+
+      const firstPdfBySubject = {};
+      DATA.pdfs.forEach((p, idx) => {
+        if (firstPdfBySubject[p.subject] === undefined) firstPdfBySubject[p.subject] = idx;
+      });
+
+      const pdfs = DATA.pdfs
+        .filter(p => (selectedSubject === 'All' || p.subject === selectedSubject) && (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q)))
+        .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
+
+      document.getElementById('pdfsContainer').innerHTML = pdfs.map(p => {
+        const meta = getSubjectMeta(p.subject, true);
+        const origIdx = DATA.pdfs.indexOf(p);
+        const showNew = p.isNew === true || firstPdfBySubject[p.subject] === origIdx;
+        return `
+        <div class="media-card">
+          <div class="media-cover ${meta.cls}">
+            <span class="cover-badge">${p.subject}</span>
+            <span class="cover-type">PDF</span>
+            ${showNew ? '<span class="new-badge">NEW</span>' : ''}
+            <div class="media-icon">${meta.icon}</div>
+          </div>
+          <div class="media-body">
+            <div><h3>${p.title}</h3><p>${p.desc}</p></div>
+            <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open PDF ↗</a>
+          </div>
+        </div>`;
+      }).join('') || '<p style="color:var(--muted);">Koi PDF nahi mila.</p>';
+
+      const forms = (DATA.forms || []).filter(f => {
+        const cat = f.category || 'General';
+        return (selectedSubject === 'All' || cat === selectedSubject) &&
+               (f.title.toLowerCase().includes(q) || cat.toLowerCase().includes(q) || (f.desc || '').toLowerCase().includes(q));
+      });
+      document.getElementById('formsContainer').innerHTML = forms.map(f => `
+        <div class="card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="tag" style="margin-bottom:0;">${f.category || 'General'}</span>
+              ${f.isNew ? '<span style="background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;font-size:0.62rem;font-weight:900;padding:3px 9px;border-radius:999px;">NEW</span>' : ''}
+            </div>
+            <h3>${f.title}</h3>
+            <p style="margin-bottom:10px;">${f.desc || ''}</p>
+            ${f.lastDate ? `<div class="form-meta"><span class="form-date-pill">📅 Last Date: ${f.lastDate}</span></div>` : ''}
+          </div>
+          <a href="${f.link}" target="_blank" class="action-btn" style="margin-top:14px;">Apply / Official Link ↗</a>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">Abhi koi recent form nahi hai.</p>';
+
+      const savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]')
+        .reverse()
+        .filter(r => (r.testName || '').toLowerCase().includes(q) || (r.date || '').toLowerCase().includes(q));
+
+      document.getElementById('resultsContainer').innerHTML = savedResults.length
+        ? savedResults.map(r => `
+            <div class="card">
+              <div>
+                <span class="tag">${r.date}</span>
+                <h3>${r.testName}</h3>
+                <div class="result-metrics">
+                  <div class="metric-box">Score<strong>${r.score} / ${r.totalMarks}</strong></div>
+                  <div class="metric-box">Attempted<strong>${r.attempted} / ${r.totalQuestions}</strong></div>
+                  <div class="metric-box" style="color:#16a34a;">Right<strong>${r.correct}</strong></div>
+                  <div class="metric-box" style="color:#dc2626;">Wrong<strong>${r.wrong}</strong></div>
+                </div>
+              </div>
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted);">Abhi tak koi test submit nahi kiya gaya hai.</p>';
+
+      const photos = DATA.gallery.filter(g => {
+        const cat = g.category || 'General';
+        return (selectedSubject === 'All' || cat === selectedSubject) &&
+               (g.title.toLowerCase().includes(q) || cat.toLowerCase().includes(q));
+      });
+      document.getElementById('galleryContainer').innerHTML = photos.map(g => `
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <span class="gallery-cat-badge">${g.category || 'General'}</span>
+            <img src="${g.img}" alt="${g.title}" onclick="viewPhoto('${g.img}')" />
+          </div>
+          <div class="gallery-caption">${g.title}</div>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">Koi photo nahi mila.</p>';
+    }
+
+    // ===== INITIAL LOAD: PEHLE LOGIN CHECK =====
+    try {
+      const savedUser = JSON.parse(localStorage.getItem('aspire_logged_user') || 'null');
+      if (savedUser) {
+        showPortal(savedUser);
+      }
+    } catch (e) {
+      localStorage.removeItem('aspire_logged_user');
     }
   </script>
 </body>
