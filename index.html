@@ -322,7 +322,7 @@
       padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex: 1;
       overflow-y: auto;
     }
@@ -341,9 +341,9 @@
       border: none;
       background: transparent;
       color: var(--text);
-      padding: 13px 14px;
+      padding: 11px 14px;
       border-radius: 14px;
-      font-size: 0.93rem;
+      font-size: 0.91rem;
       font-weight: 700;
       cursor: pointer;
       text-align: left;
@@ -353,14 +353,14 @@
       transition: all 0.2s ease;
     }
     .tab-btn .nav-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       background: rgba(79, 70, 229, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
     .tab-btn:hover { background: rgba(79, 70, 229, 0.08); }
     .tab-btn.active { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-glow); }
@@ -368,10 +368,10 @@
 
     .sidebar-footer {
       border-top: 1px solid var(--border);
-      padding: 14px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .sidebar-action {
@@ -379,9 +379,9 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       text-align: left;
@@ -831,6 +831,77 @@
       margin-bottom: 2px;
     }
 
+    /* ===== FEE PAYMENT & LIVE CLASS CARDS ===== */
+    .fee-banner {
+      background: var(--primary-grad);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fee-banner h3 { font-size: 1.15rem; font-weight: 900; }
+    .fee-banner p { font-size: 0.82rem; opacity: 0.92; line-height: 1.45; }
+    .upi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      width: fit-content;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+    .fee-amount {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 4px 0 8px;
+    }
+    body.dark .fee-amount { color: #a5b4fc; }
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      margin-top: 8px;
+      box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.5);
+    }
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .live-status.now { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
+    .live-status.upcoming { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #dc2626;
+      animation: pulse 1s infinite;
+    }
+
     /* ===== 2 TESTS & 2 PDFs PER ROW (SIDE BY SIDE) ===== */
     #testsContainer,
     #pdfsContainer {
@@ -1113,10 +1184,7 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .fab-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .fab-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .fab-nav-wrap {
       position: fixed;
@@ -1162,16 +1230,8 @@
       box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.32);
       transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, background 0.2s ease;
     }
-
-    .fab-item span.f-ico {
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-
-    .fab-item:active {
-      filter: brightness(0.95);
-    }
-
+    .fab-item span.f-ico { font-size: 1.15rem; line-height: 1; }
+    .fab-item:active { filter: brightness(0.95); }
     .fab-item.active {
       background: var(--primary-grad);
       color: #fff;
@@ -1179,31 +1239,12 @@
       box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.65);
     }
 
-    .fab-nav-wrap.open .fab-item {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .fab-nav-wrap.open .fab-item:nth-child(1) {
-      transform: translate(-102px, -22px) scale(1);
-      transition-delay: 0.02s;
-    }
-    .fab-nav-wrap.open .fab-item:nth-child(2) {
-      transform: translate(-62px, -84px) scale(1);
-      transition-delay: 0.06s;
-    }
-    .fab-nav-wrap.open .fab-item:nth-child(3) {
-      transform: translate(0px, -108px) scale(1);
-      transition-delay: 0.10s;
-    }
-    .fab-nav-wrap.open .fab-item:nth-child(4) {
-      transform: translate(62px, -84px) scale(1);
-      transition-delay: 0.14s;
-    }
-    .fab-nav-wrap.open .fab-item:nth-child(5) {
-      transform: translate(102px, -22px) scale(1);
-      transition-delay: 0.18s;
-    }
+    .fab-nav-wrap.open .fab-item { opacity: 1; pointer-events: auto; }
+    .fab-nav-wrap.open .fab-item:nth-child(1) { transform: translate(-102px, -22px) scale(1); transition-delay: 0.02s; }
+    .fab-nav-wrap.open .fab-item:nth-child(2) { transform: translate(-62px, -84px) scale(1); transition-delay: 0.06s; }
+    .fab-nav-wrap.open .fab-item:nth-child(3) { transform: translate(0px, -108px) scale(1); transition-delay: 0.10s; }
+    .fab-nav-wrap.open .fab-item:nth-child(4) { transform: translate(62px, -84px) scale(1); transition-delay: 0.14s; }
+    .fab-nav-wrap.open .fab-item:nth-child(5) { transform: translate(102px, -22px) scale(1); transition-delay: 0.18s; }
 
     .fab-main-btn {
       position: relative;
@@ -1220,19 +1261,8 @@
       justify-content: center;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-
-    .fab-main-btn img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-    }
-
-    .fab-nav-wrap.open .fab-main-btn {
-      transform: scale(1.08) rotate(360deg);
-    }
-
+    .fab-main-btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; }
+    .fab-nav-wrap.open .fab-main-btn { transform: scale(1.08) rotate(360deg); }
     .fab-main-btn::after {
       content: "";
       position: absolute;
@@ -1400,6 +1430,12 @@
         <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
           <span class="nav-icon">📄</span> PDF Notes
         </button>
+        <button class="tab-btn" data-tab="live" onclick="openTab('live', this)">
+          <span class="nav-icon">📺</span> Live Classes
+        </button>
+        <button class="tab-btn" data-tab="recorded" onclick="openTab('recorded', this)">
+          <span class="nav-icon">🎬</span> Recorded Classes
+        </button>
         <button class="tab-btn" data-tab="forms" onclick="openTab('forms', this)">
           <span class="nav-icon">📋</span> Recent Forms
         </button>
@@ -1408,6 +1444,9 @@
         </button>
         <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
           <span class="nav-icon">📊</span> My Results
+        </button>
+        <button class="tab-btn" data-tab="fees" onclick="openTab('fees', this)">
+          <span class="nav-icon">💳</span> Fee Payment
         </button>
         <button class="tab-btn" data-tab="about" onclick="openTab('about', this)">
           <span class="nav-icon">ℹ️</span> About Us
@@ -1481,16 +1520,19 @@
 
       <div class="controls" id="controlsBar">
         <div class="search-box">
-          <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF, form or photo..." oninput="renderAll()" />
+          <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF, video or photo..." oninput="renderAll()" />
         </div>
         <div class="filter-pills" id="filterPills"></div>
       </div>
 
       <div id="tests" class="section active"><div class="grid" id="testsContainer"></div></div>
       <div id="pdfs" class="section"><div class="grid" id="pdfsContainer"></div></div>
+      <div id="live" class="section"><div class="grid" id="liveContainer"></div></div>
+      <div id="recorded" class="section"><div class="grid" id="recordedContainer"></div></div>
       <div id="forms" class="section"><div class="grid" id="formsContainer"></div></div>
       <div id="gallery" class="section"><div class="grid" id="galleryContainer"></div></div>
       <div id="results" class="section"><div class="grid" id="resultsContainer"></div></div>
+      <div id="fees" class="section"><div id="feesContainer"></div></div>
       <div id="about" class="section"><div id="aboutContainer"></div></div>
     </main>
 
@@ -1630,10 +1672,7 @@
       const users = getUsers();
       const user = users[mobile];
 
-      if (!user) {
-        return showAuthMsg('Is mobile number se koi account nahi mila.', 'error');
-      }
-
+      if (!user) return showAuthMsg('Is mobile number se koi account nahi mila.', 'error');
       if ((user.name || '').trim().toLowerCase() !== name) {
         return showAuthMsg('Naam match nahi hua! Sahi registered naam daalein.', 'error');
       }
@@ -1675,6 +1714,15 @@
       switchAuthMode('login');
     }
 
+    function copyUpi(upi) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(upi);
+        alert('UPI ID copied: ' + upi);
+      } else {
+        prompt('UPI ID copy karein:', upi);
+      }
+    }
+
     // ====================================================
     // 👇 APNA DATA YAHAN UPDATE KAREIN
     // ====================================================
@@ -1690,6 +1738,63 @@
         timing: "Morning & Evening Batches",
         contact: "Apna Number Yahan Likhein"
       },
+
+      // 💳 Fee Payment (Seedhe coaching owner ke UPI ID par payment jayega)
+      payment: {
+        ownerName: "Aspire Coaching Centre",
+        upiId: "apna-upi-id@ybl", // 👈 Yahan apna asli UPI ID daalein
+        whatsapp: "919999999999", // 👈 91 ke saath apna 10-digit WhatsApp number daalein
+        plans: [
+          { title: "Monthly Coaching Fee", desc: "Regular offline + online test series access.", amount: 500 },
+          { title: "Online Test Series Pass", desc: "Sabhi subjects ke mock tests & PDF notes.", amount: 199 },
+          { title: "Special Crash Course", desc: "Railway / SSC exam focused batch.", amount: 999 }
+        ]
+      },
+
+      // 📺 Live Classes
+      liveClasses: [
+        {
+          subject: "Maths",
+          title: "Ratio & Proportion — Live Doubt Class",
+          teacher: "Rahul Sir",
+          time: "08:00 AM • Today",
+          status: "LIVE",
+          link: "https://www.youtube.com/"
+        },
+        {
+          subject: "Science",
+          title: "ALP CBT-2 Basic Science & Engineering",
+          teacher: "Aspire Team",
+          time: "06:00 PM • Today",
+          status: "UPCOMING",
+          link: "https://www.youtube.com/"
+        }
+      ],
+
+      // 🎬 Recorded Classes
+      recordedClasses: [
+        {
+          subject: "Maths",
+          title: "Ratio & Proportion — Complete Chapter",
+          teacher: "Rahul Sir",
+          duration: "1 hr 15 min",
+          link: "https://www.youtube.com/"
+        },
+        {
+          subject: "Science",
+          title: "Basic Science & Engineering — Part 1",
+          teacher: "Aspire Team",
+          duration: "55 min",
+          link: "https://www.youtube.com/"
+        },
+        {
+          subject: "Reasoning",
+          title: "Calendar & Blood Relation Full Tricks",
+          teacher: "Aspire Team",
+          duration: "48 min",
+          link: "https://www.youtube.com/"
+        }
+      ],
 
       toppers: [
         { exam: "RAILWAY ALP", name: "RAHUL VATSA", img: "rahul alp.jpg" },
@@ -1736,9 +1841,12 @@
     const TAB_TITLES = {
       tests: "📝 Test Series",
       pdfs: "📄 PDF Notes",
+      live: "📺 Live Classes",
+      recorded: "🎬 Recorded Classes",
       forms: "📋 Recent Forms",
       gallery: "🖼️ Photo Gallery",
       results: "📊 My Results",
+      fees: "💳 Fee Payment",
       about: "ℹ️ About Us"
     };
 
@@ -1834,23 +1942,14 @@
         ctx.rotate((p.rotation * Math.PI) / 180);
         ctx.fillStyle = p.color;
 
-        if (p.shape === 'rect') {
-          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-        } else {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        if (p.shape === 'rect') ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        else { ctx.beginPath(); ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2); ctx.fill(); }
         ctx.restore();
       });
 
       confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < canvas.height + 20);
-      if (confettiParticles.length > 0) {
-        confettiAnimId = requestAnimationFrame(animateConfetti);
-      } else {
-        confettiAnimId = null;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
+      if (confettiParticles.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else { confettiAnimId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
     }
 
     // ===== TOPPERS AUTO SLIDER =====
@@ -1866,7 +1965,6 @@
       }
 
       shuffledToppers = [...DATA.toppers].sort(() => Math.random() - 0.5);
-
       sliderBox.innerHTML = shuffledToppers.map((s, i) => `
         <div class="vg-card" data-idx="${i}" onclick="onVgCardClick(${i})">
           <img src="${s.img}" alt="${s.name}" />
@@ -1887,13 +1985,8 @@
     }
 
     function onVgCardClick(index) {
-      if (index === currentSlide) {
-        viewPhoto(shuffledToppers[index].img);
-      } else {
-        currentSlide = index;
-        updateVgCards();
-        restartAutoSlide();
-      }
+      if (index === currentSlide) viewPhoto(shuffledToppers[index].img);
+      else { currentSlide = index; updateVgCards(); restartAutoSlide(); }
     }
 
     function moveVgSlide(step) {
@@ -1928,10 +2021,7 @@
       }, 3000);
     }
 
-    function stopAutoSlide() {
-      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-    }
-
+    function stopAutoSlide() { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } }
     function restartAutoSlide() { stopAutoSlide(); startAutoSlide(); }
 
     // ===== SIDEBAR & NAVIGATION =====
@@ -1947,14 +2037,10 @@
       if (!sidebar.classList.contains('open')) return;
       sidebar.classList.remove('open');
       document.getElementById('sidebarOverlay').classList.remove('open');
-      if (!fromBack && history.state && history.state.type === 'sidebar') {
-        history.back();
-      }
+      if (!fromBack && history.state && history.state.type === 'sidebar') history.back();
     }
 
-    function forceRefresh() {
-      window.location.replace(window.location.pathname + '?t=' + Date.now());
-    }
+    function forceRefresh() { window.location.replace(window.location.pathname + '?t=' + Date.now()); }
 
     function applyTheme(isDark) {
       document.body.classList.toggle('dark', isDark);
@@ -1986,7 +2072,7 @@
       document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
 
       document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
-      document.getElementById('controlsBar').style.display = tabId === 'about' ? 'none' : 'flex';
+      document.getElementById('controlsBar').style.display = (tabId === 'about' || tabId === 'fees') ? 'none' : 'flex';
 
       const secBtn = document.getElementById('sectionActionBtn');
       if (tabId === 'results') {
@@ -2038,7 +2124,10 @@
 
     function renderFilters() {
       const box = document.getElementById('filterPills');
-      if (activeTab === 'results' || activeTab === 'about') { box.innerHTML = ''; return; }
+      if (activeTab === 'results' || activeTab === 'about' || activeTab === 'fees' || activeTab === 'live') {
+        box.innerHTML = '';
+        return;
+      }
       if (activeTab === 'gallery') {
         const categories = ['All', ...new Set(DATA.gallery.map(g => g.category || 'General'))];
         box.innerHTML = categories.map(c => `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`).join('');
@@ -2047,6 +2136,11 @@
       if (activeTab === 'forms') {
         const categories = ['All', ...new Set((DATA.forms || []).map(f => f.category || 'General'))];
         box.innerHTML = categories.map(c => `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`).join('');
+        return;
+      }
+      if (activeTab === 'recorded') {
+        const subjects = ['All', ...new Set((DATA.recordedClasses || []).map(r => r.subject || 'General'))];
+        box.innerHTML = subjects.map(s => `<button class="pill ${selectedSubject === s ? 'active' : ''}" onclick="setSubject('${s}')">${s}</button>`).join('');
         return;
       }
       const list = activeTab === 'tests' ? DATA.tests : DATA.pdfs;
@@ -2062,6 +2156,7 @@
       document.getElementById('statPhotos').textContent = DATA.gallery.length;
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
 
+      // Render About Us
       const ab = DATA.about;
       document.getElementById('aboutContainer').innerHTML = `
         <div class="about-hero-card" style="background-image: url('${ab.bgImage}');">
@@ -2079,11 +2174,91 @@
         </div>
       `;
 
+      // Render Live Classes
+      const liveList = (DATA.liveClasses || []).filter(l =>
+        l.title.toLowerCase().includes(q) || l.subject.toLowerCase().includes(q) || (l.teacher || '').toLowerCase().includes(q)
+      );
+      document.getElementById('liveContainer').innerHTML = liveList.map(l => `
+        <div class="card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="tag" style="margin-bottom:0;">${l.subject}</span>
+              <span class="live-status ${l.status === 'LIVE' ? 'now' : 'upcoming'}">
+                ${l.status === 'LIVE' ? '<span class="live-dot"></span> LIVE NOW' : '🕒 ' + (l.status || 'UPCOMING')}
+              </span>
+            </div>
+            <h3>${l.title}</h3>
+            <p style="margin-bottom:6px;">👨‍🏫 ${l.teacher || 'Aspire Faculty'} • ${l.time || ''}</p>
+          </div>
+          <a href="${l.link}" target="_blank" class="action-btn" style="margin-top:10px;">
+            ${l.status === 'LIVE' ? 'Join Live Class →' : 'Open Class Link ↗'}
+          </a>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">Abhi koi live class scheduled nahi hai.</p>';
+
+      // Render Recorded Classes
+      const recList = (DATA.recordedClasses || []).filter(r =>
+        (selectedSubject === 'All' || r.subject === selectedSubject) &&
+        (r.title.toLowerCase().includes(q) || r.subject.toLowerCase().includes(q) || (r.teacher || '').toLowerCase().includes(q))
+      );
+      document.getElementById('recordedContainer').innerHTML = recList.map(r => {
+        const meta = getSubjectMeta(r.subject, false);
+        return `
+        <div class="media-card">
+          <div class="media-cover ${meta.cls}">
+            <span class="cover-badge">${r.subject}</span>
+            <span class="cover-type">VIDEO</span>
+            <div class="media-icon">▶️</div>
+          </div>
+          <div class="media-body">
+            <div>
+              <h3>${r.title}</h3>
+              <p>👨‍🏫 ${r.teacher || 'Aspire Faculty'} • ⏱️ ${r.duration || ''}</p>
+            </div>
+            <a href="${r.link}" target="_blank" class="action-btn">Watch Video ↗</a>
+          </div>
+        </div>`;
+      }).join('') || '<p style="color:var(--muted);">Abhi koi recorded class nahi hai.</p>';
+
+      // Render Fee Payment Page (Direct UPI to Owner)
+      const pay = DATA.payment;
+      const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
+      const stuName = logged.name || 'Student';
+      const stuMob = logged.mobile || '';
+      document.getElementById('feesContainer').innerHTML = `
+        <div class="fee-banner">
+          <h3>💳 Direct Fee Payment</h3>
+          <p>Payment seedhe <strong>${pay.ownerName}</strong> ke UPI account mein jayega. Niche kisi bhi plan par click karke PhonePe, GPay ya Paytm se pay karein.</p>
+          <div class="upi-chip" onclick="copyUpi('${pay.upiId}')">
+            UPI ID: ${pay.upiId} &nbsp;📋 Copy
+          </div>
+        </div>
+        <div class="grid">
+          ${pay.plans.map(pl => {
+            const note = encodeURIComponent(pl.title + ' - ' + stuName + (stuMob ? ' (' + stuMob + ')' : ''));
+            const upiUrl = `upi://pay?pa=${encodeURIComponent(pay.upiId)}&pn=${encodeURIComponent(pay.ownerName)}&am=${pl.amount}&cu=INR&tn=${note}`;
+            const waText = encodeURIComponent(`Namaste Sir, maine ${pl.title} ke liye ₹${pl.amount} pay kar diya hai.\nName: ${stuName}\nMobile: ${stuMob}`);
+            const waUrl = `https://wa.me/${pay.whatsapp}?text=${waText}`;
+            return `
+              <div class="card">
+                <div>
+                  <span class="tag">Direct UPI</span>
+                  <h3>${pl.title}</h3>
+                  <div class="fee-amount">₹${pl.amount}</div>
+                  <p style="margin-bottom:12px;">${pl.desc}</p>
+                </div>
+                <a href="${upiUrl}" class="action-btn">Pay ₹${pl.amount} via UPI →</a>
+                <a href="${waUrl}" target="_blank" class="wa-btn">✅ Send Receipt on WhatsApp</a>
+              </div>`;
+          }).join('')}
+        </div>
+      `;
+
+      // Render Tests
       const firstTestBySubject = {};
       DATA.tests.forEach((t, idx) => {
         if (firstTestBySubject[t.subject] === undefined) firstTestBySubject[t.subject] = idx;
       });
-
       const tests = DATA.tests
         .filter(t => (selectedSubject === 'All' || t.subject === selectedSubject) && (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q)))
         .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
@@ -2107,11 +2282,11 @@
         </div>`;
       }).join('') || '<p style="color:var(--muted);">Koi test nahi mila.</p>';
 
+      // Render PDFs
       const firstPdfBySubject = {};
       DATA.pdfs.forEach((p, idx) => {
         if (firstPdfBySubject[p.subject] === undefined) firstPdfBySubject[p.subject] = idx;
       });
-
       const pdfs = DATA.pdfs
         .filter(p => (selectedSubject === 'All' || p.subject === selectedSubject) && (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q)))
         .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
@@ -2135,6 +2310,7 @@
         </div>`;
       }).join('') || '<p style="color:var(--muted);">Koi PDF nahi mila.</p>';
 
+      // Render Forms
       const forms = (DATA.forms || []).filter(f => {
         const cat = f.category || 'General';
         return (selectedSubject === 'All' || cat === selectedSubject) &&
@@ -2155,7 +2331,9 @@
         </div>
       `).join('') || '<p style="color:var(--muted);">Abhi koi recent form nahi hai.</p>';
 
+      // Render Results
       const savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]')
+        .filter(r => !r.userMobile || r.userMobile === logged.mobile)
         .reverse()
         .filter(r => (r.testName || '').toLowerCase().includes(q) || (r.date || '').toLowerCase().includes(q));
 
@@ -2176,6 +2354,7 @@
           `).join('')
         : '<p style="color:var(--muted);">Abhi tak koi test submit nahi kiya gaya hai.</p>';
 
+      // Render Gallery
       const photos = DATA.gallery.filter(g => {
         const cat = g.category || 'General';
         return (selectedSubject === 'All' || cat === selectedSubject) &&
@@ -2195,9 +2374,7 @@
     // ===== INITIAL LOAD: PEHLE LOGIN CHECK =====
     try {
       const savedUser = JSON.parse(localStorage.getItem('aspire_logged_user') || 'null');
-      if (savedUser) {
-        showPortal(savedUser);
-      }
+      if (savedUser) showPortal(savedUser);
     } catch (e) {
       localStorage.removeItem('aspire_logged_user');
     }
