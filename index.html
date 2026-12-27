@@ -893,8 +893,8 @@
       font-weight: 900;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(22, 163, 74, 0.14);
-      color: #16a34a;
+      background: rgba(245, 158, 11, 0.16);
+      color: #d97706;
       margin-top: 2px;
     }
 
@@ -1773,7 +1773,7 @@
     }
 
     // ====================================================
-    // 📁 LOCAL VIDEO ADD & PAYMENT HISTORY FUNCTIONS
+    // 📁 LOCAL VIDEO ADD & PAYMENT HISTORY (UTR VERIFIED)
     // ====================================================
     let localUploadedVideos = [];
     let pendingPaymentPlan = null;
@@ -1809,6 +1809,15 @@
     }
 
     function savePaymentHistory(planTitle, amount) {
+      const utrInput = document.getElementById('utr-' + amount);
+      const utr = utrInput ? utrInput.value.trim() : '';
+
+      if (!/^\d{12}$/.test(utr)) {
+        alert('Pehle payment ke baad mila 12-digit UTR / Transaction ID sahi se daalein!');
+        if (utrInput) utrInput.focus();
+        return;
+      }
+
       const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
       const historyList = JSON.parse(localStorage.getItem('aspire_payment_history') || '[]');
       historyList.push({
@@ -1816,14 +1825,15 @@
         userName: logged.name || 'Student',
         plan: planTitle,
         amount: amount,
+        utr: utr,
         date: new Date().toLocaleDateString('en-IN'),
         time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
-        status: 'PAID'
+        status: 'PENDING'
       });
       localStorage.setItem('aspire_payment_history', JSON.stringify(historyList));
       pendingPaymentPlan = null;
       renderAll();
-      alert('Payment history mein save ho gaya! ✅');
+      alert('Payment details (UTR: ' + utr + ') history mein save ho gayi! ✅');
     }
 
     function clearPaymentHistory() {
@@ -2370,7 +2380,7 @@
         }).join('') || '<p style="color:var(--muted); grid-column: 1 / -1;">Abhi koi recorded class nahi hai.</p>'}
       `;
 
-      // Render Fee Payment Page (Only Monthly & One-Time + Confirm after UPI click + Payment History)
+      // Render Fee Payment Page (Only Monthly & One-Time + 12-digit UTR Verified History)
       const pay = DATA.payment;
       const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
       const stuName = logged.name || 'Student';
@@ -2405,9 +2415,10 @@
                 <a href="${upiUrl}" class="action-btn" onclick="startUpiPayment('${pl.title}', ${pl.amount})">Pay ₹${pl.amount} via UPI →</a>
                 <div id="confirmBox-${pl.amount}" style="display:${showConfirm}; margin-top:10px; padding:10px; border-radius:12px; background:rgba(22,163,74,0.08); border:1px dashed #16a34a;">
                   <p style="font-size:0.76rem; font-weight:700; color:#15803d; margin-bottom:6px; text-align:center;">
-                    Payment complete ho gaya? Ab save karein:
+                    Payment ke baad 12-digit UTR / Ref No daalein:
                   </p>
-                  <button type="button" class="mark-paid-btn" style="margin-top:0;" onclick="savePaymentHistory('${pl.title}', ${pl.amount})">✅ Save to Payment History</button>
+                  <input type="tel" id="utr-${pl.amount}" placeholder="12-digit UPI UTR Number" maxlength="12" inputmode="numeric" style="width:100%; padding:9px 11px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:8px; font-size:0.84rem;" />
+                  <button type="button" class="mark-paid-btn" style="margin-top:0;" onclick="savePaymentHistory('${pl.title}', ${pl.amount})">✅ Verify & Save to History</button>
                   <a href="${waUrl}" target="_blank" class="wa-btn">📲 Send Receipt on WhatsApp</a>
                 </div>
               </div>`;
@@ -2423,7 +2434,7 @@
             <div class="history-card">
               <div class="history-info">
                 <h4>${h.plan}</h4>
-                <span>📅 ${h.date} • ⏰ ${h.time}</span>
+                <span>📅 ${h.date} • ⏰ ${h.time}${h.utr ? ' • UTR: ' + h.utr : ''}</span>
               </div>
               <div class="history-right">
                 <strong>₹${h.amount}</strong>
