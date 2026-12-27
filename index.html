@@ -1,4 +1,4 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -231,10 +231,13 @@
   </div>
 
   <script>
-    // Agar student pehle se logged-in hai toh seedha index.html khul jayega
+    const PORTAL_URL = 'index.html';
+
+    // Redirect loop rokne ke liye check
     try {
-      if (localStorage.getItem('aspire_logged_user')) {
-        window.location.replace('index.html');
+      const currentPage = window.location.pathname.split('/').pop().toLowerCase();
+      if (localStorage.getItem('aspire_logged_user') && currentPage !== PORTAL_URL) {
+        window.location.replace(PORTAL_URL + '?t=' + Date.now());
       }
     } catch (err) {
       console.log('Storage error:', err);
@@ -304,7 +307,7 @@
       showMsg('Account ban gaya! Portal khul raha hai...', 'success');
 
       setTimeout(() => {
-        window.location.replace('index.html');
+        window.location.replace(PORTAL_URL + '?t=' + Date.now());
       }, 600);
     }
 
@@ -332,7 +335,7 @@
       showMsg('Welcome back, ' + user.name + '!', 'success');
 
       setTimeout(() => {
-        window.location.replace('index.html');
+        window.location.replace(PORTAL_URL + '?t=' + Date.now());
       }, 500);
     }
   </script>
