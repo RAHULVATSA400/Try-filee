@@ -12,28 +12,35 @@
     :root {
       --bg: #eef2ff;
       --bg-mesh:
-        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.14) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.10) 0px, transparent 45%),
-        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.12) 0px, transparent 50%);
+        radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(30, 58, 138, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(79, 70, 229, 0.10) 0px, transparent 50%);
       --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: rgba(148, 163, 184, 0.22);
-      --primary: #4f46e5;
-      --primary-grad: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 48%, #7c3aed 100%);
+      --primary: #1d4ed8;
+      --primary-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #0ea5e9 100%);
       --accent-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       --accent: #f59e0b;
       --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
       --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14);
-      --shadow-glow: 0 10px 24px -8px rgba(79, 70, 229, 0.45);
+      --shadow-glow: 0 10px 24px -8px rgba(14, 165, 233, 0.45);
+      /* Soft UI Sidebar Colors */
+      --sb-bg: #f1f2f4;
+      --sb-text: #111827;
+      --sb-muted: #6b7280;
+      --sb-border: #e5e7eb;
+      --sb-pill-dark: #0b0b0c;
+      --sb-pill-light: #ffffff;
     }
 
     body.dark {
       --bg: #070b14;
       --bg-mesh:
         radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
-        radial-gradient(at 90% 5%, rgba(139, 92, 246, 0.16) 0px, transparent 45%),
+        radial-gradient(at 90% 5%, rgba(30, 58, 138, 0.18) 0px, transparent 45%),
         radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
       --surface: rgba(15, 23, 42, 0.82);
       --surface-solid: #0f172a;
@@ -42,7 +49,14 @@
       --border: rgba(148, 163, 184, 0.16);
       --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
       --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
-      --shadow-glow: 0 10px 24px -8px rgba(99, 102, 241, 0.4);
+      --shadow-glow: 0 10px 24px -8px rgba(14, 165, 233, 0.4);
+      /* Soft UI Sidebar Dark Colors */
+      --sb-bg: #111318;
+      --sb-text: #f3f4f6;
+      --sb-muted: #9ca3af;
+      --sb-border: #262a33;
+      --sb-pill-dark: #ffffff;
+      --sb-pill-light: #1e222b;
     }
 
     * {
@@ -98,10 +112,10 @@
       height: 72px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid #4f46e5;
+      border: 3px solid #1d4ed8;
       background: #fff;
       margin-bottom: 10px;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
     }
     .auth-brand h1 { font-size: 1.15rem; font-weight: 900; }
     .auth-brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
@@ -130,7 +144,7 @@
     .auth-tab-btn.active {
       background: var(--primary-grad);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
     }
 
     .form-group { margin-bottom: 13px; }
@@ -155,7 +169,7 @@
 
     .form-group input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
     }
 
     .password-wrap {
@@ -204,7 +218,7 @@
       font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.5);
+      box-shadow: 0 10px 20px -6px rgba(14, 165, 233, 0.5);
     }
     .submit-btn:active { transform: scale(0.98); }
 
@@ -240,11 +254,11 @@
     /* ===== PORTAL WRAPPER ===== */
     #portalScreen { padding-bottom: 105px; }
 
-    /* ===== SIDEBAR ===== */
+    /* ===== MINIMALIST SOFT UI COLLAPSIBLE SIDEBAR ===== */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.6);
+      background: rgba(2, 6, 23, 0.45);
       backdrop-filter: blur(4px);
       z-index: 998;
       opacity: 0;
@@ -255,53 +269,59 @@
 
     .sidebar {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 280px;
-      max-width: 84vw;
-      height: 100vh;
-      background: var(--surface-solid);
-      border-right: 1px solid var(--border);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      top: 10px;
+      left: 10px;
+      bottom: 10px;
+      width: 286px;
+      max-width: 85vw;
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      border: 1px solid var(--sb-border);
+      border-radius: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.22);
       z-index: 999;
-      transform: translateX(-100%);
-      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+      transform: translateX(-115%);
+      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      padding: 18px 14px 14px;
     }
     .sidebar.open { transform: translateX(0); }
 
-    .sidebar-banner {
-      background: var(--primary-grad);
-      color: #fff;
-      padding: 22px 16px 20px;
+    .sb-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 2px 6px 14px;
+    }
+    .sb-header-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .sidebar-brand { display: flex; align-items: center; gap: 12px; }
-    .sidebar-brand img {
-      width: 46px;
-      height: 46px;
+    .sb-header-left img {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--sb-text);
       background: #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
-    .sidebar-brand h2 { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.2px; }
-    .sidebar-brand span { font-size: 0.72rem; opacity: 0.88; }
-
+    .sb-header-left h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--sb-text);
+    }
     .close-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 1rem;
+      background: var(--sb-pill-light);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 0.9rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -309,181 +329,224 @@
       flex-shrink: 0;
     }
 
-    .sidebar-user {
-      padding: 12px 16px;
-      background: rgba(79, 70, 229, 0.08);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+    .sb-user-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--sb-pill-light);
+      border: 1px solid var(--sb-border);
+      border-radius: 16px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
     }
-    .sidebar-user strong { display: block; font-size: 0.9rem; color: var(--text); }
-    .sidebar-user span { color: var(--muted); font-size: 0.75rem; }
+    .sb-user-pill strong {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--sb-text);
+    }
+    .sb-user-pill span {
+      font-size: 0.72rem;
+      color: var(--sb-muted);
+    }
 
     .sidebar-menu {
-      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       flex: 1;
       overflow-y: auto;
+      padding-right: 2px;
     }
+    .sidebar-menu::-webkit-scrollbar { width: 0; }
 
-    .sidebar-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--muted);
-      padding: 4px 12px 2px;
-    }
-
-    .tab-btn {
+    .sb-item,
+    .sb-parent-btn {
       width: 100%;
       border: none;
       background: transparent;
-      color: var(--text);
+      color: var(--sb-text);
       padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.91rem;
-      font-weight: 700;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
       text-align: left;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
       transition: all 0.2s ease;
     }
-    .tab-btn .nav-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(79, 70, 229, 0.1);
+    .sb-item:hover,
+    .sb-parent-btn:hover {
+      background: rgba(125, 125, 125, 0.1);
+    }
+    .sb-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .sb-ico {
+      font-size: 1.05rem;
+      width: 22px;
+      text-align: center;
+      line-height: 1;
+    }
+    .sb-badge {
+      background: var(--sb-pill-dark);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.dark .sb-badge { color: #0b0b0c; }
+    .sb-sign {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--sb-muted);
+      line-height: 1;
+    }
+
+    /* Active Black Pill (Parent or Top-level) */
+    .sb-item.active,
+    .sb-parent-btn.active {
+      background: var(--sb-pill-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+    body.dark .sb-item.active,
+    body.dark .sb-parent-btn.active {
+      color: #0b0b0c;
+    }
+    .sb-item.active .sb-sign,
+    .sb-parent-btn.active .sb-sign {
+      color: inherit;
+      opacity: 0.85;
+    }
+    .sb-item.active .sb-badge {
+      background: #ffffff;
+      color: #0b0b0c;
+    }
+    body.dark .sb-item.active .sb-badge {
+      background: #0b0b0c;
+      color: #ffffff;
+    }
+
+    /* Nested Tree-View Accordion */
+    .sb-tree {
+      margin: 4px 0 8px 24px;
+      padding-left: 14px;
+      border-left: 1.5px solid #cbd5e1;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+    body.dark .sb-tree { border-left-color: #374151; }
+    .sb-tree.open { display: flex; }
+
+    .sb-sub-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--sb-text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .sb-sub-item:hover {
+      background: rgba(125, 125, 125, 0.08);
+    }
+    /* Active White Pill (Sub-item like image) */
+    .sb-sub-item.active {
+      background: var(--sb-pill-light);
+      color: var(--sb-text);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    .sb-divider {
+      height: 1px;
+      background: var(--sb-border);
+      margin: 8px 6px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--sb-border);
+      padding-top: 10px;
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sb-foot-btn {
+      border: 1px solid var(--sb-border);
+      background: var(--sb-pill-light);
+      color: var(--sb-text);
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      gap: 5px;
     }
-    .tab-btn:hover { background: rgba(79, 70, 229, 0.08); }
-    .tab-btn.active { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-glow); }
-    .tab-btn.active .nav-icon { background: rgba(255, 255, 255, 0.2); }
-
-    .sidebar-footer {
-      border-top: 1px solid var(--border);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .sidebar-action {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .sidebar-action.logout {
+    .sb-foot-btn.logout {
+      grid-column: 1 / -1;
       color: #dc2626;
       border-color: rgba(220, 38, 38, 0.25);
       background: rgba(220, 38, 38, 0.06);
     }
 
-    /* ===== HERO ===== */
-    .hero {
-      background: var(--primary-grad);
-      color: #fff;
-      padding: 18px 16px 76px;
-      border-bottom-left-radius: 32px;
-      border-bottom-right-radius: 32px;
-      box-shadow: 0 16px 36px -10px rgba(37, 99, 235, 0.45);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      pointer-events: none;
-    }
-    .hero::before { width: 180px; height: 180px; top: -60px; right: -40px; }
-    .hero::after { width: 140px; height: 140px; bottom: -50px; left: -30px; }
-
-    .nav-bar {
-      max-width: 1080px;
-      margin: 0 auto 20px;
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-      z-index: 2;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .menu-toggle-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #fff;
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      font-size: 1.25rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      backdrop-filter: blur(6px);
-    }
-    .logo-img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      flex-shrink: 0;
-    }
-    .brand-text { min-width: 0; }
-    .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand p { font-size: 0.72rem; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .hero-stats {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      position: relative;
-      z-index: 2;
-    }
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(8px);
-      border-radius: 18px;
-      padding: 13px 10px;
-      text-align: center;
-    }
-    .stat-pill h2 { font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
-    .stat-pill span { font-size: 0.7rem; opacity: 0.92; font-weight: 600; }
-
-    /* ===== MAIN WRAPPER ===== */
+    /* ===== MAIN WRAPPER (NO TOP BANNER) ===== */
     .wrapper {
       max-width: 1080px;
-      margin: -48px auto 0;
+      margin: 12px auto 0;
       padding: 0 14px;
       position: relative;
       z-index: 5;
+    }
+
+    /* ===== CLEAN MINIMAL TOP BAR (NO BANNER) ===== */
+    .top-brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 2px 14px;
+    }
+    .top-brand-bar .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .top-brand-bar .brand-info h1 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .top-brand-bar .brand-info p {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .daily-ticker {
@@ -491,13 +554,28 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--accent);
       border-radius: 18px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
       overflow: hidden;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
+    }
+    .ticker-menu-btn {
+      border: none;
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .live-badge {
       background: var(--accent-grad);
@@ -729,7 +807,7 @@
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14); }
 
     .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
@@ -844,7 +922,7 @@
       cursor: pointer;
     }
     .fee-amount { font-size: 1.45rem; font-weight: 900; color: var(--primary); margin: 4px 0 8px; }
-    body.dark .fee-amount { color: #a5b4fc; }
+    body.dark .fee-amount { color: #7dd3fc; }
     .wa-btn {
       display: flex;
       align-items: center;
@@ -863,7 +941,7 @@
     .mark-paid-btn {
       width: 100%;
       border: 1.5px solid var(--primary);
-      background: rgba(79, 70, 229, 0.08);
+      background: rgba(14, 165, 233, 0.08);
       color: var(--primary);
       padding: 9px 12px;
       border-radius: 12px;
@@ -1125,14 +1203,14 @@
       font-weight: 800;
       padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(79, 70, 229, 0.12);
+      background: rgba(14, 165, 233, 0.12);
       color: var(--primary);
       margin-bottom: 10px;
       width: fit-content;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    body.dark .tag { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; }
+    body.dark .tag { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
     .card h3 { font-size: 1.03rem; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
     .card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
 
@@ -1288,7 +1366,7 @@
       background: var(--primary-grad);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.65);
+      box-shadow: 0 10px 24px -4px rgba(14, 165, 233, 0.65);
     }
 
     .fab-nav-wrap.open .fab-item { opacity: 1; pointer-events: auto; }
@@ -1307,7 +1385,7 @@
       background: var(--primary-grad);
       padding: 3px;
       cursor: pointer;
-      box-shadow: 0 14px 30px -6px rgba(79, 70, 229, 0.65);
+      box-shadow: 0 14px 30px -6px rgba(14, 165, 233, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1320,7 +1398,7 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 2px solid rgba(99, 102, 241, 0.55);
+      border: 2px solid rgba(56, 189, 248, 0.55);
       animation: navRingPulse 1.8s ease-out infinite;
       pointer-events: none;
     }
@@ -1455,90 +1533,87 @@
   <div id="portalScreen" class="hidden">
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
+    <!-- MINIMALIST SOFT UI COLLAPSIBLE SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-banner">
-        <div class="sidebar-brand">
-          <img src="aspire logo.png" alt="Logo" />
-          <div>
-            <h2>ASPIRE PORTAL</h2>
-            <span>Official Learning App</span>
-          </div>
+      <div class="sb-header">
+        <div class="sb-header-left">
+          <img src="aspire logo.png" alt="Aspire Logo" />
+          <h2>Menu</h2>
         </div>
         <button class="close-btn" onclick="closeSidebar()" aria-label="Close menu">✕</button>
       </div>
 
-      <div class="sidebar-user">
-        <strong id="sidebarUserName">Student</strong>
-        <span id="sidebarUserMobile"></span>
+      <div class="sb-user-pill">
+        <div>
+          <strong id="sidebarUserName">Student</strong>
+          <span id="sidebarUserMobile"></span>
+        </div>
+        <span style="font-size:1.1rem;">✦</span>
       </div>
 
       <nav class="sidebar-menu">
-        <div class="sidebar-label">Main Menu</div>
-        <button class="tab-btn active" data-tab="tests" onclick="openTab('tests', this)">
-          <span class="nav-icon">📝</span> Test Series
+        <!-- Collapsible Parent: Study (Tree View like image) -->
+        <button type="button" class="sb-parent-btn active" id="sbStudyParent" onclick="toggleSbTree('sbStudyTree', 'sbStudySign', this)">
+          <span class="sb-left"><span class="sb-ico">📚</span> Study Material</span>
+          <span class="sb-sign" id="sbStudySign">−</span>
         </button>
-        <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
-          <span class="nav-icon">📄</span> PDF Notes
+        <div class="sb-tree open" id="sbStudyTree">
+          <button class="sb-sub-item active" data-tab="tests" onclick="openTab('tests', this)">
+            <span class="sb-ico">📝</span> Test Series
+          </button>
+          <button class="sb-sub-item" data-tab="pdfs" onclick="openTab('pdfs', this)">
+            <span class="sb-ico">📄</span> PDF Notes
+          </button>
+          <button class="sb-sub-item" data-tab="live" onclick="openTab('live', this)">
+            <span class="sb-ico">📺</span> Live Classes
+          </button>
+          <button class="sb-sub-item" data-tab="recorded" onclick="openTab('recorded', this)">
+            <span class="sb-ico">🎬</span> Recorded Classes
+          </button>
+        </div>
+
+        <button class="sb-item" data-tab="forms" onclick="openTab('forms', this)">
+          <span class="sb-left"><span class="sb-ico">📋</span> Recent Forms</span>
+          <span class="sb-badge" id="sbFormCount">3</span>
         </button>
-        <button class="tab-btn" data-tab="live" onclick="openTab('live', this)">
-          <span class="nav-icon">📺</span> Live Classes
+
+        <button class="sb-item" data-tab="gallery" onclick="openTab('gallery', this)">
+          <span class="sb-left"><span class="sb-ico">🖼️</span> Photo Gallery</span>
+          <span class="sb-sign">+</span>
         </button>
-        <button class="tab-btn" data-tab="recorded" onclick="openTab('recorded', this)">
-          <span class="nav-icon">🎬</span> Recorded Classes
+
+        <button class="sb-item" data-tab="results" onclick="openTab('results', this)">
+          <span class="sb-left"><span class="sb-ico">📊</span> My Results</span>
         </button>
-        <button class="tab-btn" data-tab="forms" onclick="openTab('forms', this)">
-          <span class="nav-icon">📋</span> Recent Forms
+
+        <button class="sb-item" data-tab="fees" onclick="openTab('fees', this)">
+          <span class="sb-left"><span class="sb-ico">💳</span> Fee Payment</span>
         </button>
-        <button class="tab-btn" data-tab="gallery" onclick="openTab('gallery', this)">
-          <span class="nav-icon">🖼️</span> Photo Gallery
-        </button>
-        <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
-          <span class="nav-icon">📊</span> My Results
-        </button>
-        <button class="tab-btn" data-tab="fees" onclick="openTab('fees', this)">
-          <span class="nav-icon">💳</span> Fee Payment
-        </button>
-        <button class="tab-btn" data-tab="about" onclick="openTab('about', this)">
-          <span class="nav-icon">ℹ️</span> About Us
+
+        <div class="sb-divider"></div>
+
+        <button class="sb-item" data-tab="about" onclick="openTab('about', this)">
+          <span class="sb-left"><span class="sb-ico">ℹ️</span> About Us</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <button class="sidebar-action" onclick="forceRefresh()">↻ Refresh Portal</button>
-        <button class="sidebar-action" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
-        <button class="sidebar-action logout" onclick="logoutUser()">🚪 Logout</button>
+        <button class="sb-foot-btn" onclick="forceRefresh()">↻ Refresh</button>
+        <button class="sb-foot-btn" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <button class="sb-foot-btn logout" onclick="logoutUser()">🚪 Logout</button>
       </div>
     </aside>
 
-    <header class="hero">
-      <div class="nav-bar">
-        <div class="brand">
-          <button class="menu-toggle-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
-          <img src="aspire logo.png" alt="Logo" class="logo-img" />
-          <div class="brand-text">
-            <h1>ASPIRE COACHING CENTRE</h1>
-            <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-pill">
-          <h2 id="statTests">0</h2>
-          <span>Test Series</span>
-        </div>
-        <div class="stat-pill">
-          <h2 id="statPdfs">0</h2>
-          <span>PDF Notes</span>
-        </div>
-        <div class="stat-pill">
-          <h2 id="statPhotos">0</h2>
-          <span>Gallery Photos</span>
-        </div>
-      </div>
-    </header>
-
     <main class="wrapper">
+      <div class="top-brand-bar">
+        <button class="ticker-menu-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+        <img src="aspire logo.png" alt="Aspire Logo" class="brand-logo" />
+        <div class="brand-info">
+          <h1>ASPIRE COACHING CENTRE</h1>
+          <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
+        </div>
+      </div>
+
       <div class="daily-ticker">
         <span class="live-badge"><span class="dot"></span> Daily Info</span>
         <div class="marquee-wrap">
@@ -1663,6 +1738,8 @@
       document.getElementById('sidebarUserName').textContent = user.name || 'Student';
       document.getElementById('sidebarUserMobile').textContent = user.mobile ? '📱 ' + user.mobile : '';
       initPortalOnce();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
     }
 
     function handleSignup(e) {
@@ -1852,18 +1929,17 @@
       about: {
         name: "Aspire Coaching Centre",
         tagline: "शुरु करो तैयारी होगी जीत तुम्हारी",
-        bgImage: "hero.jpeg",
+        bgImage: "aspire logo.png",
         description: "Aspire Coaching Centre, Bhurkunda mein Railway (ALP, Technician, Group D), SSC (CGL, GD, MTS), JSSC aur Police exams ki focused preparation karayi jaati hai. Yahan students ko daily mock tests, quality PDF notes aur result analysis milta hai.",
         address: "Bhurkunda, Ramgarh, Jharkhand",
-        timing: "Morning & Evening Batches",
-        contact: "Apna Number Yahan Likhein"
+        timing: "Morning & Evening Batches 7-10am,10-01pm",
+        contact: "8292788971"
       },
 
-      // 💳 Fee Payment (Sirf Monthly aur One-Time Payment)
       payment: {
         ownerName: "Aspire Coaching Centre",
-        upiId: "apna-upi-id@ybl", // 👈 Yahan apna asli UPI ID daalein
-        whatsapp: "919999999999", // 👈 91 ke saath apna 10-digit WhatsApp number daalein
+        upiId: "rahu.vatsa@ybl",
+        whatsapp: "8292788971",
         plans: [
           {
             title: "Monthly Payment",
@@ -1873,12 +1949,11 @@
           {
             title: "One-Time Payment",
             desc: "Ek baar pay karein — full course, all tests & PDF notes.",
-            amount: 1999
+            amount: 8000
           }
         ]
       },
 
-      // 📺 Live Classes
       liveClasses: [
         {
           subject: "Maths",
@@ -1898,7 +1973,6 @@
         }
       ],
 
-      // 🎬 Recorded Classes
       recordedClasses: [
         {
           subject: "Maths",
@@ -1951,7 +2025,7 @@
       ],
 
       forms: [
-        { category: "Railway", title: "RRB ALP & Technician Online Form", desc: "Official notification aur apply link check karein.", lastDate: "Update Soon", link: "https://www.indianrailways.gov.in/", isNew: true },
+        { category: "Railway", title: "RRB GROUP D FORM 35000 POST ", lastDate: "5/01/2027", link: "https://www.indianrailways.gov.in/", isNew: true },
         { category: "SSC", title: "SSC GD Constable / CGL Recruitment", desc: "Staff Selection Commission official portal.", lastDate: "Update Soon", link: "https://ssc.gov.in/", isNew: true },
         { category: "JSSC", title: "Jharkhand SSC Latest Vacancy Form", desc: "JSSC ke naye exams aur notice yahan dekhein.", lastDate: "Update Soon", link: "https://jssc.nic.in/", isNew: false }
       ],
@@ -1977,6 +2051,8 @@
       about: "ℹ️ About Us"
     };
 
+    const STUDY_TABS = ['tests', 'pdfs', 'live', 'recorded'];
+
     function getSubjectMeta(subject, isPdf = false) {
       const s = (subject || '').toLowerCase();
       if (s.includes('science')) return { cls: 'science', icon: isPdf ? '🧬' : '🔬' };
@@ -1996,6 +2072,15 @@
       initTopperSlider();
       renderFilters();
       renderAll();
+    }
+
+    // ===== ACCORDION TREE TOGGLE =====
+    function toggleSbTree(treeId, signId) {
+      const tree = document.getElementById(treeId);
+      const sign = document.getElementById(signId);
+      if (!tree) return;
+      const isOpen = tree.classList.toggle('open');
+      if (sign) sign.textContent = isOpen ? '−' : '+';
     }
 
     // ===== FLOATING LOGO FAB ROUND POPUP MENU =====
@@ -2156,7 +2241,7 @@
       toggleFabMenu(false);
       document.getElementById('sidebar').classList.add('open');
       document.getElementById('sidebarOverlay').classList.add('open');
-      history.pushState({ type: 'sidebar' }, '', '#menu');
+      history.pushState({ type: 'sidebar' }, '', window.location.pathname + window.location.search);
     }
 
     function closeSidebar(fromBack = false) {
@@ -2171,7 +2256,7 @@
 
     function applyTheme(isDark) {
       document.body.classList.toggle('dark', isDark);
-      document.getElementById('sidebarThemeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      document.getElementById('sidebarThemeBtn').textContent = isDark ? '☀️ Light' : '🌙 Dark';
     }
 
     function toggleTheme() {
@@ -2193,10 +2278,22 @@
       activeTab = tabId;
       selectedSubject = 'All';
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn, .fab-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sb-item, .sb-sub-item, .fab-item').forEach(b => b.classList.remove('active'));
 
       document.getElementById(tabId).classList.add('active');
       document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
+
+      // Parent Study Material black pill highlight
+      const studyParent = document.getElementById('sbStudyParent');
+      const studyTree = document.getElementById('sbStudyTree');
+      const studySign = document.getElementById('sbStudySign');
+      if (STUDY_TABS.includes(tabId)) {
+        studyParent.classList.add('active');
+        studyTree.classList.add('open');
+        studySign.textContent = '−';
+      } else {
+        studyParent.classList.remove('active');
+      }
 
       document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
       document.getElementById('controlsBar').style.display = (tabId === 'about' || tabId === 'fees') ? 'none' : 'flex';
@@ -2214,7 +2311,7 @@
       document.getElementById('sidebarOverlay').classList.remove('open');
       toggleFabMenu(false);
 
-      if (!fromBack) history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
+      if (!fromBack) history.pushState({ type: 'tab', tabId: tabId }, '', window.location.pathname + window.location.search);
 
       renderFilters();
       renderAll();
@@ -2229,7 +2326,7 @@
     function viewPhoto(src) {
       document.getElementById('modalImg').src = src;
       document.getElementById('photoModal').style.display = 'flex';
-      history.pushState({ type: 'modal' }, '', '#photo');
+      history.pushState({ type: 'modal' }, '', window.location.pathname + window.location.search);
     }
 
     document.getElementById('photoModal').addEventListener('click', function () {
@@ -2247,7 +2344,7 @@
       if (activeTab !== 'tests') openTab('tests', null, true);
     });
 
-    history.replaceState({ type: 'tab', tabId: 'tests' }, '', '#tests');
+    history.replaceState({ type: 'tab', tabId: 'tests' }, '', window.location.pathname + window.location.search);
 
     function renderFilters() {
       const box = document.getElementById('filterPills');
@@ -2279,10 +2376,9 @@
     function renderAll() {
       const q = document.getElementById('searchInput').value.toLowerCase();
 
-      document.getElementById('statTests').textContent = DATA.tests.length;
-      document.getElementById('statPdfs').textContent = DATA.pdfs.length;
-      document.getElementById('statPhotos').textContent = DATA.gallery.length;
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
+      const formBadge = document.getElementById('sbFormCount');
+      if (formBadge) formBadge.textContent = (DATA.forms || []).length;
 
       // Render About Us
       const ab = DATA.about;
@@ -2324,7 +2420,7 @@
         </div>
       `).join('') || '<p style="color:var(--muted);">Abhi koi live class scheduled nahi hai.</p>';
 
-      // Render Recorded Classes (+ Add from File Manager)
+      // Render Recorded Classes
       const allVideos = [...localUploadedVideos, ...(DATA.recordedClasses || [])];
       const recList = allVideos.filter(r =>
         (selectedSubject === 'All' || r.subject === selectedSubject) &&
@@ -2380,7 +2476,7 @@
         }).join('') || '<p style="color:var(--muted); grid-column: 1 / -1;">Abhi koi recorded class nahi hai.</p>'}
       `;
 
-      // Render Fee Payment Page (Only Monthly & One-Time + 12-digit UTR Verified History)
+      // Render Fee Payment Page
       const pay = DATA.payment;
       const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
       const stuName = logged.name || 'Student';
