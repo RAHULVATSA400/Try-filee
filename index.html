@@ -778,6 +778,7 @@
       justify-content: space-between;
       margin-bottom: 12px;
       padding: 0 2px;
+      scroll-margin-top: 16px;
     }
     .current-section-title { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.2px; }
 
@@ -1552,7 +1553,7 @@
       </div>
 
       <nav class="sidebar-menu">
-        <!-- Collapsible Parent: Study (Tree View like image) -->
+        <!-- Collapsible Parent: Study Material -->
         <button type="button" class="sb-parent-btn active" id="sbStudyParent" onclick="toggleSbTree('sbStudyTree', 'sbStudySign', this)">
           <span class="sb-left"><span class="sb-ico">📚</span> Study Material</span>
           <span class="sb-sign" id="sbStudySign">−</span>
@@ -1637,7 +1638,7 @@
         <button class="vg-see-all" onclick="openTab('gallery')">See all success stories ›</button>
       </section>
 
-      <div class="current-section-bar">
+      <div class="current-section-bar" id="sectionBar">
         <div class="current-section-title" id="sectionTitle">📝 Test Series</div>
         <button class="mini-action-btn" id="sectionActionBtn" onclick="openSidebar()">☰ Menu</button>
       </div>
@@ -2315,6 +2316,16 @@
 
       renderFilters();
       renderAll();
+
+      // Selected section ko upar smooth scroll karein
+      if (!fromBack) {
+        const targetBar = document.getElementById('sectionBar');
+        if (targetBar) {
+          setTimeout(() => {
+            targetBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }
+      }
     }
 
     function setSubject(subj) {
