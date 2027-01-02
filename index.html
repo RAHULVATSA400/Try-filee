@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Aspire Coaching Centre — Official Learning Portal</title>
+  <title>Aspire Coaching Centre -- Official Learning Portal</title>
   <link rel="icon" type="image/png" href="aspire logo.png" />
   <style>
     :root {
@@ -254,7 +254,7 @@
     /* ===== PORTAL WRAPPER ===== */
     #portalScreen { padding-bottom: 105px; }
 
-    /* ===== FLOATING ANIMATION SOFT UI SIDEBAR ===== */
+    /* ===== FLOATING SIDEBAR (NO OUTER BOX) ===== */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
@@ -278,64 +278,112 @@
       bottom: 14px;
       width: 286px;
       max-width: 85vw;
-      background: var(--sb-bg);
+      background: transparent;
       color: var(--sb-text);
-      border: 1px solid var(--sb-border);
-      border-radius: 28px;
-      box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
       z-index: 999;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: 18px 14px 14px;
+      padding: 12px 6px 14px;
 
-      /* Floating Pop-in + Slide Start State */
       opacity: 0;
       pointer-events: none;
-      transform: translateX(-105%) scale(0.92) translateY(10px);
-      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s ease;
+      transform: translateX(-105%);
+      transition: transform 0.35s ease, opacity 0.25s ease;
     }
     .sidebar.open {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(0) scale(1) translateY(0);
-    }
-
-    /* Staggered Floating Effect for Menu Items */
-    .sidebar .sb-header,
-    .sidebar .sb-user-pill,
-    .sidebar .sidebar-menu > *,
-    .sidebar .sidebar-footer {
-      opacity: 0;
-      transform: translateX(-18px);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-    }
-
-    .sidebar.open .sb-header,
-    .sidebar.open .sb-user-pill,
-    .sidebar.open .sidebar-menu > *,
-    .sidebar.open .sidebar-footer {
-      opacity: 1;
       transform: translateX(0);
     }
 
-    .sidebar.open .sb-header                    { transition-delay: 0.05s; }
-    .sidebar.open .sb-user-pill                 { transition-delay: 0.09s; }
-    .sidebar.open .sidebar-menu > :nth-child(1) { transition-delay: 0.13s; }
-    .sidebar.open .sidebar-menu > :nth-child(2) { transition-delay: 0.16s; }
-    .sidebar.open .sidebar-menu > :nth-child(3) { transition-delay: 0.19s; }
-    .sidebar.open .sidebar-menu > :nth-child(4) { transition-delay: 0.22s; }
-    .sidebar.open .sidebar-menu > :nth-child(5) { transition-delay: 0.25s; }
-    .sidebar.open .sidebar-menu > :nth-child(6) { transition-delay: 0.28s; }
-    .sidebar.open .sidebar-menu > :nth-child(7) { transition-delay: 0.31s; }
-    .sidebar.open .sidebar-menu > :nth-child(8) { transition-delay: 0.34s; }
-    .sidebar.open .sidebar-footer               { transition-delay: 0.37s; }
+    /* ===== STAGGERED FLOATING POP-IN FOR EVERY OPTION ===== */
+    .sidebar .sb-header,
+    .sidebar .sb-user-pill,
+    .sidebar .sb-parent-btn,
+    .sidebar .sb-sub-item,
+    .sidebar .sb-item,
+    .sidebar .sb-divider,
+    .sidebar .sidebar-footer {
+      opacity: 0;
+      transform: translateX(-28px) scale(0.9);
+      transition:
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.28s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
 
-    .sb-header {
+    /* Har item ko alag floating card jaisa look */
+    .sidebar .sb-item,
+    .sidebar .sb-parent-btn {
+      background: var(--sb-pill-light);
+      border: 1px solid var(--sb-border);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      margin-bottom: 5px;
+    }
+    .sidebar .sb-item.active,
+    .sidebar .sb-parent-btn.active {
+      background: var(--sb-pill-dark);
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .sidebar .sb-sub-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--sb-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 4px;
+    }
+    body.dark .sidebar .sb-sub-item {
+      background: rgba(30, 34, 43, 0.88);
+    }
+    .sidebar .sb-sub-item.active {
+      background: var(--sb-pill-light);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Open state -- ek-ek karke reveal hone ka delay */
+    .sidebar.open .sb-header,
+    .sidebar.open .sb-user-pill,
+    .sidebar.open .sb-parent-btn,
+    .sidebar.open .sb-sub-item,
+    .sidebar.open .sb-item,
+    .sidebar.open .sb-divider,
+    .sidebar.open .sidebar-footer {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    .sidebar.open .sb-header                 { transition-delay: 0.04s; }
+    .sidebar.open .sb-user-pill              { transition-delay: 0.08s; }
+    .sidebar.open .sb-parent-btn             { transition-delay: 0.12s; }
+    .sidebar.open .sb-tree .sb-sub-item:nth-child(1) { transition-delay: 0.17s; }
+    .sidebar.open .sb-tree .sb-sub-item:nth-child(2) { transition-delay: 0.22s; }
+    .sidebar.open .sb-tree .sb-sub-item:nth-child(3) { transition-delay: 0.27s; }
+    .sidebar.open .sb-tree .sb-sub-item:nth-child(4) { transition-delay: 0.32s; }
+    .sidebar.open [data-tab="forms"]         { transition-delay: 0.37s; }
+    .sidebar.open [data-tab="gallery"]       { transition-delay: 0.42s; }
+    .sidebar.open [data-tab="results"]       { transition-delay: 0.47s; }
+    .sidebar.open [data-tab="fees"]          { transition-delay: 0.52s; }
+    .sidebar.open .sb-divider                { transition-delay: 0.56s; }
+    .sidebar.open [data-tab="about"]         { transition-delay: 0.60s; }
+    .sidebar.open .sidebar-footer            { transition-delay: 0.65s; }
+
+    /* Header aur User pill ko bhi floating card banayein */
+    .sidebar .sb-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 6px 14px;
+      background: var(--sb-pill-light);
+      border: 1px solid var(--sb-border);
+      border-radius: 999px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
     }
     .sb-header-left {
       display: flex;
@@ -357,7 +405,7 @@
       color: var(--sb-text);
     }
     .close-btn {
-      background: var(--sb-pill-light);
+      background: var(--sb-bg);
       border: 1px solid var(--sb-border);
       color: var(--sb-text);
       width: 32px;
@@ -371,15 +419,16 @@
       flex-shrink: 0;
     }
 
-    .sb-user-pill {
+    .sidebar .sb-user-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: var(--sb-pill-light);
       border: 1px solid var(--sb-border);
-      border-radius: 16px;
-      padding: 9px 12px;
-      margin-bottom: 14px;
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
     .sb-user-pill strong {
       display: block;
@@ -395,10 +444,10 @@
     .sidebar-menu {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       flex: 1;
       overflow-y: auto;
-      padding-right: 2px;
+      padding: 2px 4px 6px;
     }
     .sidebar-menu::-webkit-scrollbar { width: 0; }
 
@@ -406,7 +455,6 @@
     .sb-parent-btn {
       width: 100%;
       border: none;
-      background: transparent;
       color: var(--sb-text);
       padding: 11px 14px;
       border-radius: 999px;
@@ -417,11 +465,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-    .sb-item:hover,
-    .sb-parent-btn:hover {
-      background: rgba(125, 125, 125, 0.1);
     }
     .sb-left {
       display: flex;
@@ -455,12 +498,10 @@
       line-height: 1;
     }
 
-    /* Active Black Pill (Parent or Top-level) */
+    /* Active Black Pill Text */
     .sb-item.active,
     .sb-parent-btn.active {
-      background: var(--sb-pill-dark);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
     }
     body.dark .sb-item.active,
     body.dark .sb-parent-btn.active {
@@ -482,20 +523,18 @@
 
     /* Nested Tree-View Accordion */
     .sb-tree {
-      margin: 4px 0 8px 24px;
-      padding-left: 14px;
-      border-left: 1.5px solid #cbd5e1;
+      margin: 2px 0 8px 22px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(255, 255, 255, 0.45);
       display: none;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
-    body.dark .sb-tree { border-left-color: #374151; }
+    body.dark .sb-tree { border-left-color: rgba(255, 255, 255, 0.2); }
     .sb-tree.open { display: flex; }
 
     .sb-sub-item {
       width: 100%;
-      border: none;
-      background: transparent;
       color: var(--sb-text);
       padding: 9px 14px;
       border-radius: 999px;
@@ -506,38 +545,29 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      transition: all 0.2s ease;
     }
-    .sb-sub-item:hover {
-      background: rgba(125, 125, 125, 0.08);
-    }
-    /* Active White Pill (Sub-item like image) */
     .sb-sub-item.active {
-      background: var(--sb-pill-light);
-      color: var(--sb-text);
       font-weight: 700;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
     }
 
     .sb-divider {
-      height: 1px;
-      background: var(--sb-border);
-      margin: 8px 6px;
+      height: 0;
+      margin: 4px 0;
     }
 
-    .sidebar-footer {
-      border-top: 1px solid var(--sb-border);
-      padding-top: 10px;
-      margin-top: 8px;
+    .sidebar .sidebar-footer {
+      border-top: none;
+      padding-top: 4px;
+      margin-top: 6px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
     }
-    .sb-foot-btn {
+    .sidebar .sb-foot-btn {
       border: 1px solid var(--sb-border);
       background: var(--sb-pill-light);
       color: var(--sb-text);
-      padding: 9px 10px;
+      padding: 10px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -546,12 +576,17 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
     }
-    .sb-foot-btn.logout {
+    .sidebar .sb-foot-btn.logout {
       grid-column: 1 / -1;
       color: #dc2626;
-      border-color: rgba(220, 38, 38, 0.25);
-      background: rgba(220, 38, 38, 0.06);
+      border-color: rgba(220, 38, 38, 0.35);
+      background: #fff5f5;
+    }
+    body.dark .sidebar .sb-foot-btn.logout {
+      background: rgba(220, 38, 38, 0.18);
+      color: #fca5a5;
     }
 
     /* ===== MAIN WRAPPER (NO TOP BANNER) ===== */
@@ -1576,7 +1611,7 @@
   <div id="portalScreen" class="hidden">
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-    <!-- MINIMALIST SOFT UI FLOATING SIDEBAR -->
+    <!-- MINIMALIST SOFT UI FLOATING SIDEBAR (NO OUTER BOX) -->
     <aside class="sidebar" id="sidebar">
       <div class="sb-header">
         <div class="sb-header-left">
@@ -1991,7 +2026,7 @@
           },
           {
             title: "One-Time Payment",
-            desc: "Ek baar pay karein — full course, all tests & PDF notes.",
+            desc: "Ek baar pay karein -- full course, all tests & PDF notes.",
             amount: 8000
           }
         ]
@@ -2000,7 +2035,7 @@
       liveClasses: [
         {
           subject: "Maths",
-          title: "Ratio & Proportion — Live Doubt Class",
+          title: "Ratio & Proportion -- Live Doubt Class",
           teacher: "Rahul Sir",
           time: "08:00 AM • Today",
           status: "LIVE",
@@ -2019,14 +2054,14 @@
       recordedClasses: [
         {
           subject: "Maths",
-          title: "Ratio & Proportion — Complete Chapter",
+          title: "Ratio & Proportion -- Complete Chapter",
           teacher: "Rahul Sir",
           duration: "1 hr 15 min",
           link: "https://www.youtube.com/"
         },
         {
           subject: "Science",
-          title: "Basic Science & Engineering — Part 1",
+          title: "Basic Science & Engineering -- Part 1",
           teacher: "Aspire Team",
           duration: "55 min",
           link: "https://www.youtube.com/"
@@ -2058,6 +2093,7 @@
         { subject: "Science", title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 2)", desc: "45 Questions • 40 Mins • 1/3 Negative Marking", link: "BSED S2.HTML", isNew: true },
         { subject: "Reasoning", title: "Daily Reasoning Test (20 Dec 2026)", desc: "25 Questions • 20 Mins • 1/3 Negative Marking", link: "REASONING1.html", isNew: true },
         { subject: "Maths", title: "Ratio & Proportion Part 1", desc: "49 Questions • 40 Mins • Speed Booster", link: "ratio & propotion part 1.html", isNew: true },
+{ subject: Mix", title: "ALP CBT 2  ", desc: "100 Questions • 90 Mins • Speed Booster", link: "JULY 28 SHIFT2.html", isNew: true },
         { subject: "GK", title: "Modern Indian History Quiz", desc: "35 Questions • 30 Mins • Aspire Special Series", link: "history-test-1.html", isNew: true }
       ],
 
